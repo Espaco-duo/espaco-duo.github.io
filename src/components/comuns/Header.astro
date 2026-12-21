@@ -1,0 +1,14 @@
+---
+import AbasAmbiente from './AbasAmbiente.astro';
+import { negocio } from '../../data/negocio.js';
+const { atual } = Astro.props;
+---
+<header class="topo">
+  <div class="container topo-linha">
+    <div>
+      <a class="marca" href="/">{negocio.nome}</a>
+      <span class="aviso">Mesmo espaço, dois ambientes</span>
+    </div>
+    <AbasAmbiente atual={atual} />
+  </div>
+</header>

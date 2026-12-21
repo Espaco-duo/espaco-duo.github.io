@@ -1,0 +1,19 @@
+---
+import { avaliacoes } from '../../data/barbearia.js';
+import { preenchido } from '../../data/negocio.js';
+// A seção só aparece quando houver avaliação real cadastrada.
+const reais = avaliacoes.filter((a) => preenchido(a.texto));
+---
+{reais.length > 0 && (
+  <section class="secao container" aria-labelledby="t-avaliacoes">
+    <h2 id="t-avaliacoes">Avaliações</h2>
+    <div class="grade">
+      {reais.map((a) => (
+        <figure class="cartao">
+          <blockquote>{a.texto}</blockquote>
+          <figcaption class="suave">{a.autor}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,16 @@
+---
+import { cronograma } from '../../data/salao.js';
+---
+<section class="secao container" id="cronograma" aria-labelledby="t-cronograma">
+  <h2 id="t-cronograma">Cronograma capilar</h2>
+  <p class="suave">A ordem e a frequência de cada etapa são definidas na avaliação dos fios.</p>
+  <ol class="grade">
+    {cronograma.map((c) => (
+      <li class="cartao">
+        <h3>{c.etapa}</h3>
+        <p>{c.objetivo}</p>
+        <p class="suave">{c.quando}</p>
+      </li>
+    ))}
+  </ol>
+</section>

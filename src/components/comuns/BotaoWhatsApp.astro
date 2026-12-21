@@ -1,0 +1,7 @@
+---
+import { linkWhatsApp, temWhatsApp } from '../../data/negocio.js';
+const { quem, mensagem, classe = '' } = Astro.props;
+---
+{temWhatsApp(quem)
+  ? <a class:list={['botao', 'brilho', classe]} href={linkWhatsApp(quem, mensagem)} target="_blank" rel="noopener"><slot /></a>
+  : <span class:list={['botao', 'desativado', classe]}>WhatsApp do salão em breve</span>}

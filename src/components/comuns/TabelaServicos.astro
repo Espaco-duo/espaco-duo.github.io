@@ -1,0 +1,32 @@
+---
+const { quem, grupos } = Astro.props;
+---
+<section class="secao container" id="precos" aria-labelledby="t-precos" data-galeria>
+  <h2 id="t-precos">Todos os serviços</h2>
+  <p class="suave">Toque em + para montar o seu pedido. Pode escolher vários.</p>
+  <div class="acoes filtros rolagem" role="group" aria-label="Filtrar serviços" hidden>
+    {['Todos', ...grupos.map((g) => g.categoria)].map((c, n) => (
+      <button type="button" class="botao contorno" data-filtro={c} aria-pressed={n === 0 ? 'true' : 'false'}>{c}</button>
+    ))}
+  </div>
+  <div class="tabela">
+    {grupos.map((g) => (
+      <div class="cartao grupo" data-categoria={g.categoria}>
+        <h3>{g.categoria}</h3>
+        <ul>
+          {g.itens.map(([nome, desc, preco]) => (
+            <li class="linha-servico">
+              <span class="nome"><strong>{nome}</strong><small>{desc}</small></span>
+              <span class="preco">{preco}</span>
+              <button type="button" class="somar" data-adicionar data-quem={quem} data-nome={nome} data-preco={preco} aria-pressed="false" aria-label={`Adicionar ${nome}`}>+</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="nota">Valores base, confirmados no agendamento.</p>
+</section>
+<script>
+  import '../../scripts/galeria.js';
+</script>

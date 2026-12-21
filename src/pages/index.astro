@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import ComboFamilia from '../components/comuns/ComboFamilia.astro';
+import { negocio, profissionais } from '../data/negocio.js';
+
+const lados = {
+  barbearia: { foto: '/imagens/barbearia/platinado-risco.jpg', texto: 'Luiz Ricardo · cortes e degradê' },
+  salao: { foto: '/imagens/salao/castanho.jpg', texto: 'Bia Star · luzes e hidratação' },
+};
+---
+<Base titulo={`${negocio.nome} | Barbearia e salão em Osasco`} descricao="Barbearia e salão de cabeleireiro no mesmo endereço, com opção de atendimento no mesmo horário." negocios={['barbearia', 'salao']}>
+  <section class="entrada container">
+    <div class="chamada-texto">
+      <h1>{negocio.nome}</h1>
+      <p>Barbearia e salão no mesmo endereço. Toque no seu ambiente.</p>
+    </div>
+    <div class="paineis">
+      {Object.entries(profissionais).map(([chave, p]) => (
+        <a class={`painel painel-${chave}`} href={p.rota}>
+          <img src={lados[chave].foto} alt="" width="900" height="675" />
+          <span class="painel-texto">
+            <strong>{p.aba}</strong>
+            <span>{lados[chave].texto}</span>
+            <span class="painel-botao">Entrar →</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <ComboFamilia />
+</Base>

@@ -1,0 +1,20 @@
+---
+import { textoPreco } from '../../data/precos.js';
+const { itens } = Astro.props;
+---
+<section class="secao container" id="destaques" aria-labelledby="t-servicos">
+  <h2 id="t-servicos">Destaques</h2>
+  <ul class="grade servicos">
+    {itens.map((s) => (
+      <li class="cartao">
+        <div class="foto-servico"><img src={s.imagem} alt="" loading="lazy" width="900" height="1200" /></div>
+        <h3>{s.nome}</h3>
+        <p class="suave">{s.descricao}</p>
+        {s.duracao && <p class="suave">Duração média: {s.duracao}</p>}
+        <p class="preco">{textoPreco(s.preco)}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="nota">Valores base, confirmados no agendamento.</p>
+  <a class="botao" href="#precos">Escolher serviços</a>
+</section>

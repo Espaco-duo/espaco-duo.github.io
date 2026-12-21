@@ -1,0 +1,13 @@
+---
+import { negocio, preenchido, enderecoTexto } from '../../data/negocio.js';
+const pronto = Object.values(negocio.endereco).every(preenchido);
+const busca = encodeURIComponent(enderecoTexto());
+---
+{pronto ? (
+  <div>
+    <iframe class="mapa" title="Mapa da localização" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${busca}&output=embed`}></iframe>
+    <a href={`https://www.google.com/maps/search/?api=1&query=${busca}`} target="_blank" rel="noopener">Abrir no Google Maps</a>
+  </div>
+) : (
+  <div class="mapa suave">Mapa em breve.</div>
+)}

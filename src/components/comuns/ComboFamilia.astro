@@ -1,0 +1,19 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+import { combo, profissionais, preenchido }from '../../data/negocio.js';
+// quem: 'barbearia' ou 'salao'. Sem valor, mostra os dois botões.
+const { quem } = Astro.props;
+const chaves = quem ? [quem] : Object.keys(profissionais);
+---
+<section class="secao container" aria-labelledby="t-combo">
+  <div class="cartao">
+    <h2 id="t-combo">{combo.titulo}</h2>
+    <p>{combo.texto}</p>
+    {preenchido(combo.condicao) && <p class="preco">{combo.condicao}</p>}
+    <div class="acoes">
+      {chaves.map((c) => (
+        <BotaoWhatsApp quem={c} mensagem={profissionais[c].mensagemCombo}>Pedir combo ({profissionais[c].aba})</BotaoWhatsApp>
+      ))}
+    </div>
+  </div>
+</section>

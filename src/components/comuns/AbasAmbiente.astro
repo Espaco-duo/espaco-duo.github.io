@@ -1,0 +1,9 @@
+---
+import { profissionais } from '../../data/negocio.js';
+const { atual } = Astro.props;
+---
+<nav class="abas" aria-label="Ambientes">
+  {Object.entries(profissionais).map(([chave, p]) => (
+    <a href={p.rota} aria-current={atual === chave ? 'page' : undefined}>{p.aba}</a>
+  ))}
+</nav>

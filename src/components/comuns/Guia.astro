@@ -1,0 +1,15 @@
+---
+const { id, titulo, itens, numerado = false } = Astro.props;
+const Lista = numerado ? 'ol' : 'ul';
+---
+<section class="secao container" id={id} aria-labelledby={`t-${id}`}>
+  <h2 id={`t-${id}`}>{titulo}</h2>
+  <Lista class:list={['grade', { passos: numerado }]}>
+    {itens.map(([nome, texto]) => (
+      <li class="cartao">
+        <h3>{nome}</h3>
+        <p class="suave">{texto}</p>
+      </li>
+    ))}
+  </Lista>
+</section>

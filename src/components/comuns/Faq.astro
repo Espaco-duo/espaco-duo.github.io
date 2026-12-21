@@ -1,0 +1,14 @@
+---
+import { preenchido } from '../../data/negocio.js';
+// Perguntas sem resposta definida ficam ocultas.
+const itens = Astro.props.itens.filter((i) => preenchido(i.r));
+---
+<section class="secao container" id="duvidas" aria-labelledby="t-faq">
+  <h2 id="t-faq">Perguntas frequentes</h2>
+  {itens.map((i) => (
+    <details>
+      <summary>{i.p}</summary>
+      <p>{i.r}</p>
+    </details>
+  ))}
+</section>

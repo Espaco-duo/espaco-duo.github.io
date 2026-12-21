@@ -1,0 +1,59 @@
+---
+import '../styles/base.css';
+import '../styles/tema-barbearia.css';
+import '../styles/tema-salao.css';
+import '../styles/extras.css';
+import '../styles/animacoes.css';
+import '../styles/carrinho.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import Tutorial from '../components/comuns/Tutorial.astro';
+import Carrinho from '../components/comuns/Carrinho.astro';
+import BarraMovel from '../components/comuns/BarraMovel.astro';
+import Header from '../components/comuns/Header.astro';
+import Footer from '../components/comuns/Footer.astro';
+import SeoSchema from '../components/comuns/SeoSchema.astro';
+
+const { titulo, descricao, tema = 'inicio', negocios = [] } = Astro.props;
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+// Enquanto não houver domínio definitivo, o site fica fora das buscas e avisa que está em construção.
+const provisorio = !Astro.site;
+const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
+---
+<!doctype html>
+<html lang="pt-BR" data-theme={tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={cores[tema]} />
+    <title>{titulo}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {provisorio && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    {canonica && <meta property="og:url" content={canonica} />}
+    <SeoSchema negocios={negocios} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+    {provisorio && <p class="construcao">Site em construção: preços e informações ainda serão confirmados.</p>}
+    <Header atual={tema} />
+    <main id="conteudo"><Tutorial /><slot /></main>
+    <Footer />
+    <BarraMovel atual={tema} />
+    <Carrinho />
+    <dialog id="visor" aria-label="Foto ampliada">
+      <img alt="" />
+      <button type="button" class="botao" data-fechar>Fechar</button>
+    </dialog>
+    <script>
+      import '../scripts/animacoes.js';
+      import '../scripts/enfeites.js';
+    </script>
+  </body>
+</html>

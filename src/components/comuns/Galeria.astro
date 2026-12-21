@@ -1,0 +1,27 @@
+---
+const { titulo, itens } = Astro.props;
+const categorias = ['Todos', ...new Set(itens.map((i) => i.categoria))];
+---
+<section class="secao container" id="galeria" aria-labelledby="t-galeria" data-galeria>
+  <h2 id="t-galeria">{titulo}</h2>
+  <div class="acoes filtros" role="group" aria-label="Filtrar fotos" hidden>
+    {categorias.map((c, n) => (
+      <button type="button" class="botao contorno" data-filtro={c} aria-pressed={n === 0 ? 'true' : 'false'}>{c}</button>
+    ))}
+  </div>
+  <ul class="grade galeria">
+    {itens.map((i) => (
+      <li data-categoria={i.categoria}>
+        <figure>
+          <button type="button" data-ampliar aria-label={`Ampliar foto: ${i.alt}`}>
+            <img src={i.src} alt={i.alt} loading="lazy" width="900" height="1200" />
+          </button>
+          <figcaption class="suave">{i.categoria}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  import '../../scripts/galeria.js';
+</script>

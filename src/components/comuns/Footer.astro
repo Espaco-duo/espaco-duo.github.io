@@ -1,0 +1,39 @@
+---
+import Mapa from './Mapa.astro';
+import { negocio, enderecoTexto, preenchido, temWhatsApp, linkWhatsApp, linkInstagram, telefoneFormatado, profissionais } from '../../data/negocio.js';
+---
+<footer class="rodape" id="local">
+  <div class="container grade">
+    <div>
+      <h2>{negocio.nome}</h2>
+      <p class="suave">Barbearia Luiz Ricardo e Salão Bia Star, no mesmo endereço.</p>
+      <h3>Endereço</h3>
+      <address>{enderecoTexto()}</address>
+      <h3>Horário de funcionamento</h3>
+      {negocio.horarios.map((h) => <p>{h.texto}</p>)}
+      <h3>Formas de pagamento</h3>
+      <p>{negocio.pagamento}</p>
+      <h3>Contato</h3>
+      {Object.entries(profissionais).map(([chave, p]) => (
+        <p>
+          <strong>{p.aba}: </strong>
+          {temWhatsApp(chave) ? <a href={linkWhatsApp(chave)} target="_blank" rel="noopener">{telefoneFormatado(chave)}</a> : 'em breve'}
+          {linkInstagram(chave) && <> · <a href={linkInstagram(chave)} target="_blank" rel="noopener">@{p.instagram}</a></>}
+        </p>
+      ))}
+      <button type="button" class="botao contorno compartilhar" id="compartilhar">Compartilhar o site</button>
+    </div>
+    <Mapa />
+  </div>
+  <p class="container privacidade">Privacidade: este site não guarda seu nome nem informações de saúde. Só a lista de serviços escolhidos fica salva no seu aparelho. Os dados digitados vão direto para a mensagem que você envia pelo WhatsApp.</p>
+</footer>
+<script>
+  const botao = document.getElementById('compartilhar');
+  botao.addEventListener('click', async () => {
+    const dados = { title: document.title, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(dados);
+      else { await navigator.clipboard.writeText(dados.url); botao.textContent = 'Link copiado!'; }
+    } catch {}
+  });
+</script>

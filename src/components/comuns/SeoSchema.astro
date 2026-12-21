@@ -1,0 +1,35 @@
+---
+// Dados estruturados. Campos ainda em [colchetes] ficam de fora.
+import { negocio, profissionais, preenchido } from '../../data/negocio.js';
+const { negocios = [] } = Astro.props;
+
+const e = negocio.endereco;
+const campos = {
+  streetAddress: preenchido(e.rua) ? (preenchido(e.bairro) ? `${e.rua}, ${e.bairro}` : e.rua) : undefined,
+  addressLocality: preenchido(e.cidade) ? e.cidade : undefined,
+  addressRegion: preenchido(e.uf) ? e.uf : undefined,
+  postalCode: preenchido(e.cep) ? e.cep : undefined,
+};
+const temEndereco = Object.values(campos).some(Boolean);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tipos = { barbearia: 'BarberShop', salao: 'HairSalon' };
+
+const dados = negocios
+  .filter((c) => preenchido(profissionais[c].nomeAmbiente))
+  .map((c) => {
+    const p = profissionais[c];
+    const url = Astro.site ? new URL(base + p.rota, Astro.site).href : undefined;
+    return {
+      '@context': 'https://schema.org',
+      '@type': tipos[c],
+      '@id': `${url ?? p.rota}#negocio`,
+      name: p.nomeAmbiente,
+      url,
+      telephone: preenchido(p.whatsapp) ? `+${p.whatsapp.replace(/\D/g, '')}` : undefined,
+      address: temEndereco ? { '@type': 'PostalAddress', addressCountry: 'BR', ...campos } : undefined,
+      sameAs: preenchido(p.instagram) ? [`https://www.instagram.com/${p.instagram}/`] : undefined,
+      openingHours: p.schema,
+    };
+  });
+---
+{dados.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
