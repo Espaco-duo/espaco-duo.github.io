@@ -22,8 +22,8 @@
 .qtd { display: flex; align-items: center; gap: .5rem; }
 .alerta { padding: .75rem 1rem; border: 1px dashed var(--acento); border-radius: 12px; font-size: .9rem; }
 .bloco { margin-bottom: 1rem; padding: 1rem; border: 2px solid var(--cor-lado); border-radius: 16px; }
-.bloco[data-bloco="barbearia"] { --cor-lado: #3f6fe0; }
-.bloco[data-bloco="salao"] { --cor-lado: #c2567f; }
+.bloco[data-bloco="barbearia"] { --cor-lado: #2f5bc4; }
+.bloco[data-bloco="salao"] { --cor-lado: #a3305a; }
 .bloco h3 { display: inline-block; padding: .2rem .9rem; border-radius: 999px; background: var(--cor-lado); color: #fff; font-size: 1.05rem; }
 .pedido { display: grid; gap: .75rem; }
 .pedido .quem { margin: .5rem 0 0; font-weight: 800; }

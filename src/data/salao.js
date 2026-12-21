@@ -2,8 +2,8 @@
 const img = (nome) => `/imagens/salao/${nome}.jpg`;
 
 export const servicos = [
-  { nome: 'Hidratação', descricao: 'Valor conforme o comprimento.', preco: { tipo: 'faixa', de: 'R$ 50', ate: 'R$ 80' }, imagem: img('liso-escuro') },
-  { nome: 'Luzes', descricao: 'Fios iluminados.', preco: { tipo: 'fixo', valor: 'R$ 130' }, imagem: img('loiro-longo') },
+  { nome: 'Hidratação', descricao: 'Valor conforme o comprimento.', preco: { tipo: 'faixa', de: 'R$ 50', ate: 'R$ 80' }, imagem: img('hidratacao'), ilustrativa: true },
+  { nome: 'Luzes', descricao: 'Fios iluminados.', preco: { tipo: 'fixo', valor: 'R$ 130' }, imagem: img('loiro-liso') },
   { nome: 'Coloração', descricao: 'Raiz ou cabelo todo.', preco: {}, imagem: img('ruivo') },
   { nome: 'Alisamento e escova', descricao: 'Liso com brilho e movimento.', preco: {}, imagem: img('castanho') },
 ];
@@ -21,5 +21,4 @@ export const galeria = [
   { src: img('liso-escuro'), categoria: 'Liso', alt: 'Cabelo escuro, longo e liso' },
   { src: img('castanho'), categoria: 'Liso', alt: 'Cabelo castanho liso com brilho' },
   { src: img('ondas'), categoria: 'Corte e finalização', alt: 'Cabelo escuro longo com pontas onduladas' },
-  { src: img('produtos-cachos'), categoria: 'Produtos', alt: 'Linha de produtos para cachos no salão' },
 ];

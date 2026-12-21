@@ -3,9 +3,9 @@ const fixo = (valor) => ({ tipo: 'fixo', valor });
 const img = (nome) => `/imagens/barbearia/${nome}.jpg`;
 
 export const servicos = [
-  { nome: 'Corte', descricao: 'Qualquer estilo, mesmo valor.', preco: fixo('R$ 35'), imagem: img('degrade-cacheado') },
-  { nome: 'Corte + sobrancelha', descricao: 'Visual alinhado em um só horário.', preco: fixo('R$ 40'), imagem: img('cacheado-degrade') },
-  { nome: 'Corte + cavanhaque', descricao: 'Cabelo e desenho do cavanhaque.', preco: fixo('R$ 40'), imagem: img('degrade-baixo') },
+  { nome: 'Corte', descricao: 'Qualquer estilo, mesmo valor.', preco: fixo('R$ 35'), imagem: img('cacheado-degrade') },
+  { nome: 'Degradê', descricao: 'Baixo, médio ou alto, pelo valor do corte.', preco: fixo('R$ 35'), imagem: img('degrade-cacheado') },
+  { nome: 'Luzes e platinado', descricao: 'Cor combinada conforme o cabelo.', preco: {}, imagem: img('platinado-lateral') },
   { nome: 'Corte infantil', descricao: 'Atendemos crianças.', preco: fixo('R$ 35'), imagem: img('corte-infantil') },
 ];
 

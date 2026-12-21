@@ -7,7 +7,7 @@ const { itens } = Astro.props;
   <ul class="grade servicos">
     {itens.map((s) => (
       <li class="cartao">
-        <div class="foto-servico"><img src={s.imagem} alt="" loading="lazy" width="900" height="1200" /></div>
+        <div class="foto-servico"><img src={s.imagem} alt="" loading="lazy" width="800" height="1200" />{s.ilustrativa && <small>Foto ilustrativa</small>}</div>
         <h3>{s.nome}</h3>
         <p class="suave">{s.descricao}</p>
         {s.duracao && <p class="suave">Duração média: {s.duracao}</p>}

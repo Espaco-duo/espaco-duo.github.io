@@ -35,8 +35,7 @@ if (tema) {
     const altura = secao.offsetHeight;
     secao.classList.add('com-enfeite');
     // um desenho a cada ~450px, alternando os lados
-    for (let topo = 40; topo < altura - 120; topo += 450) criar(secao, n % 2 ? 'esquerda' : 'direita').style.top = `${topo}px`;
-    if (altura > 700) criar(secao, 'vazio');
+    for (let topo = 40; topo < altura - 120; topo += 450) criar(secao, `${n % 2 ? 'esquerda' : 'direita'}${topo === 40 && !secao.firstElementChild.matches('.cartao') ? ' primeiro' : ''}`).style.top = `${topo}px`;
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {

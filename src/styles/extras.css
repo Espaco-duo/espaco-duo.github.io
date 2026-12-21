@@ -55,11 +55,11 @@ a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, v
 .painel { position: relative; display: flex; align-items: flex-end; min-height: clamp(340px, 56vh, 600px); overflow: hidden; border-radius: 22px; color: #fff; text-decoration: none; isolation: isolate; }
 .painel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .painel::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-.painel-barbearia::after { background: linear-gradient(to top, #0d0f14 8%, rgb(20 34 74 / .7) 45%, rgb(63 111 224 / .12)); }
-.painel-salao::after { background: linear-gradient(to top, #6e2443 8%, rgb(160 58 100 / .7) 45%, rgb(255 214 228 / .08)); }
+.painel-barbearia::after { background: linear-gradient(to top, #0d0f14 15%, rgb(15 24 52 / .9) 42%, rgb(20 34 74 / .1) 72%); }
+.painel-salao::after { background: linear-gradient(to top, #4a1229 15%, rgb(110 30 66 / .9) 42%, rgb(110 30 66 / .1) 72%); }
 .painel-texto { display: grid; justify-items: center; gap: .35rem; width: 100%; padding: 1.25rem .75rem; line-height: 1.35; }
 .painel-texto strong { font-size: clamp(1.5rem, 5vw, 2.6rem); font-weight: 800; text-transform: uppercase; }
-.painel-salao strong { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; text-transform: none; font-size: clamp(2rem, 6vw, 3.4rem); }
+.painel-salao strong { font-family: "Playfair Display Variable", Georgia, serif; font-style: italic; font-weight: 700; text-transform: none; font-size: clamp(1.9rem, 5vw, 3rem); }
 .painel-botao { margin-top: .5rem; padding: .6rem 1.4rem; border-radius: 999px; background: #fff; font-weight: 800; }
 .painel-barbearia .painel-botao { color: #1d3c8f; }
 .painel-salao .painel-botao { color: #8d2f55; }
@@ -76,8 +76,7 @@ a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, v
 .enfeite.aparece { opacity: .55; scale: 1; }
 .enfeite.direita { right: max(-190px, var(--margem)); }
 .enfeite.esquerda { left: max(-190px, var(--margem)); }
-.enfeite.vazio { top: 68%; right: 12%; width: clamp(80px, 14vw, 210px); }
-@media (max-width: 1300px) { .enfeite.aparece { opacity: .42; } .enfeite.esquerda { left: -.5rem; } .enfeite.direita { right: -.5rem; } }
+@media (max-width: 1420px) { .enfeite { display: none; } .enfeite.primeiro { display: block; top: 1.25rem !important; right: 0; left: auto; width: 40px; } }
 @media (prefers-reduced-motion: no-preference) {
   .enfeite { transition: opacity .7s ease, scale .7s cubic-bezier(.2, 1.6, .4, 1), rotate .7s ease; rotate: -60deg; }
   .enfeite.aparece { rotate: 0deg; }
@@ -86,11 +85,22 @@ a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, v
 .compartilhar { margin-top: .5rem; }
 .privacidade { font-size: .8rem; color: var(--suave); }
 
-/* fotos reais são verticais */
-.galeria img { aspect-ratio: 3 / 4; }
-.foto-servico img { aspect-ratio: 1; object-position: center top; }
-.chamada-foto { aspect-ratio: 4 / 5; max-width: 440px; margin-inline: auto; object-position: center top; }
-.painel img { object-position: center 20%; }
+/* fotos: mesma proporção em cada bloco */
+.galeria img { aspect-ratio: 2 / 3; }
+.foto-servico { position: relative; }
+.foto-servico img { aspect-ratio: 4 / 5; object-position: center 25%; }
+.foto-servico small { position: absolute; right: .5rem; bottom: .5rem; padding: .15rem .6rem; border-radius: 999px; background: rgb(0 0 0 / .65); color: #fff; font-size: .72rem; }
+.chamada-foto { aspect-ratio: 4 / 5; object-position: center 25%; }
+.moldura { width: 100%; max-width: 420px; margin-inline: auto; }
+.painel img { object-position: center 25%; }
+.faixa-foto { width: 100%; max-width: 820px; margin-inline: auto; border-radius: var(--raio); }
 
-.moldura { width: 100%; max-width: 440px; margin-inline: auto; }
-.painel-barbearia img { object-position: center 45%; }
+/* no celular, menus e filtros quebram linha em vez de ficarem cortados */
+h1, h2 { text-wrap: balance; }
+@media (max-width: 700px) {
+  .secoes ul { flex-wrap: wrap; justify-content: center; }
+  .secoes a { min-height: 40px; padding: 0 .7rem; font-size: .85rem; }
+  .filtros.rolagem { flex-wrap: wrap; overflow: visible; }
+  .filtros .botao { padding-inline: .9rem; font-size: .85rem; }
+  .secoes { position: static; }
+}
