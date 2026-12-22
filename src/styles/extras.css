@@ -1,26 +1,8 @@
 /* Navegação, tabela de serviços e ajustes de celular */
 html { -webkit-text-size-adjust: 100%; }
 a, button, summary { touch-action: manipulation; }
-.topo { position: sticky; top: 0; z-index: 8; }
-.secoes { position: sticky; top: var(--topo, 80px); z-index: 7; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
-.secoes ul { display: flex; gap: .25rem; list-style: none; margin-block: 0; padding: .35rem 0; }
-.secoes a { display: flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; color: var(--texto); text-decoration: none; font-weight: 600; white-space: nowrap; }
-.secoes a.ativo { background: var(--acento); color: var(--sobre-acento); }
-section[id], footer[id] { scroll-margin-top: calc(var(--topo, 80px) + 60px); }
-.rolagem { overflow-x: auto; scrollbar-width: none; }
-.filtros.rolagem { flex-wrap: nowrap; padding: 4px; }
-.filtros.rolagem .botao { flex: none; }
 
-.tabela { columns: 2 400px; column-gap: 1rem; }
-.tabela .grupo { break-inside: avoid; margin-bottom: 1rem; }
-.grupo ul { list-style: none; padding: 0; margin: 0; }
-.linha-servico { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 56px; padding: .55rem .5rem; border-bottom: 1px solid var(--linha); color: var(--texto); text-decoration: none; border-radius: 8px; }
-.linha-servico small { display: block; color: var(--suave); }
-.linha-servico .preco { text-align: right; flex: none; max-width: 45%; }
-a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, var(--acento) 14%, transparent); }
 
-.passos { counter-reset: passo; }
-.passos li::before { counter-increment: passo; content: counter(passo); display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: .75rem; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-weight: 800; }
 
 .botao.desativado { background: transparent; color: var(--suave); border-style: dashed; cursor: default; }
 .progresso { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 12; background: var(--acento); transform: scaleX(var(--lido, 0)); transform-origin: left; }
@@ -31,26 +13,12 @@ a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, v
   .flutuante:not(.visivel) { visibility: hidden; opacity: 0; scale: .6; }
   .flutuante.zap { background: #1fae57; }
   .flutuante svg { width: 27px; fill: currentColor; }
-  .topo-linha { padding-block: .55rem; gap: .5rem; flex-wrap: nowrap; }
-  .marca { font-size: 1.1rem; white-space: nowrap; }
-  .aviso { font-size: .66rem; }
-  .abas { gap: .3rem; }
-  .abas a { min-height: 44px; display: flex; align-items: center; padding: 0 .75rem; font-size: .85rem; }
   .secao { padding-block: 1.75rem; }
 }
-@media (max-width: 370px) { .aviso { display: none; } }
 
 .construcao { margin: 0; padding: .35rem 1rem; text-align: center; font-size: .8rem; font-weight: 700; background: var(--acento); color: var(--sobre-acento); }
 
 .compartilhar { margin-top: .5rem; }
 .privacidade { font-size: .8rem; color: var(--suave); }
 
-/* no celular, menus e filtros quebram linha em vez de ficarem cortados */
 h1, h2 { text-wrap: balance; }
-@media (max-width: 700px) {
-  .secoes ul { flex-wrap: wrap; justify-content: center; }
-  .secoes a { min-height: 40px; padding: 0 .7rem; font-size: .85rem; }
-  .filtros.rolagem { flex-wrap: wrap; overflow: visible; }
-  .filtros .botao { padding-inline: .9rem; font-size: .85rem; }
-  .secoes { position: static; }
-}

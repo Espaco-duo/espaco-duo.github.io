@@ -183,7 +183,7 @@ if (secoes.length) {
   }
 
   // ---------- Salão: a mecha ----------
-  const secaoSalao = document.querySelector('.abertura-salao');
+  const secaoSalao = document.querySelector('.tons-salao');
   // mistura uma cor #rrggbb com branco (t > 0) ou preto (t < 0)
   const misturar = (hex, t) => `rgb(${[1, 3, 5].map((k) => { const v = parseInt(hex.slice(k, k + 2), 16); return Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)); }).join(' ')})`;
   let tomAtual = '';

@@ -9,8 +9,6 @@
   .brilho::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%); translate: -120% 0; animation: brilho 3.5s ease-in-out infinite; pointer-events: none; }
   .linha-servico:active, .cartao:active { scale: .97; }
   .linha-servico { transition: background-color .2s ease, padding .2s ease, scale .15s ease; }
-  a.linha-servico:hover { padding-inline: .9rem; }
-  .grupo[data-categoria]:not([hidden]) { animation: subir .45s ease; }
   summary::marker { transition: color .2s; }
 
   .flutuante { transition: opacity .25s ease, scale .25s ease, visibility .25s; }

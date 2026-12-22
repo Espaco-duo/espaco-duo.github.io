@@ -7,13 +7,13 @@
 .aberto.sim::before { background: #2fbf71; opacity: 1; }
 
 /* ---------- Início: tela dividida ---------- */
-.duo { position: relative; height: calc(100svh - var(--topo, 80px)); min-height: 520px; max-height: 900px; overflow: hidden; background: var(--marinho); --x: 50%; --v: 5%; }
+.duo { position: relative; height: 100svh; min-height: 520px; max-height: 1000px; overflow: hidden; background: var(--marinho); --x: 50%; --v: 5%; }
 .lado { position: absolute; inset: 0; color: #fff; text-decoration: none; }
 .lado-barbearia { background: var(--marinho); clip-path: polygon(0 0, calc(var(--x) + var(--v)) 0, calc(var(--x) - var(--v)) 100%, 0 100%); }
 .lado-salao { background: var(--vinho); clip-path: polygon(calc(var(--x) + var(--v) + 5px) 0, 100% 0, 100% 100%, calc(var(--x) - var(--v) + 5px) 100%); }
 .lado img { position: absolute; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.lado-barbearia img { left: 0; view-transition-name: foto-barbearia; }
-.lado-salao img { right: 0; object-position: 50% 20%; view-transition-name: foto-salao; }
+.lado-barbearia img { left: 0; }
+.lado-salao img { right: 0; object-position: 50% 20%; }
 .lado::after { content: ""; position: absolute; inset: 30% 0 0; }
 .lado-barbearia::after { background: linear-gradient(to top, var(--marinho) 12%, rgb(11 19 49 / .8) 45%, transparent); }
 .lado-salao::after { background: linear-gradient(to top, var(--vinho) 12%, rgb(122 31 69 / .8) 45%, transparent); }
@@ -38,7 +38,6 @@
 }
 /* no celular o corte fica deitado: um ambiente em cima, outro embaixo */
 @media (max-width: 700px) {
-  .duo { height: calc(100svh - var(--topo, 66px)); }
   .lado-barbearia { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 54%); }
   .lado-salao { clip-path: polygon(0 calc(54% + 4px), 100% calc(46% + 4px), 100% 100%, 0 100%); }
   .lado img { width: 100%; height: 56%; }
@@ -46,40 +45,20 @@
   .lado-barbearia::after { inset: 0; background: linear-gradient(to right, rgb(11 19 49 / .92), rgb(11 19 49 / .5) 50%, transparent 85%); }
   .lado-salao::after { inset: 0; background: linear-gradient(to left, rgb(122 31 69 / .94), rgb(122 31 69 / .5) 50%, transparent 85%); }
   .lado-texto { max-width: 74%; gap: .3rem; line-height: 1.35; }
-  .lado-barbearia .lado-texto { bottom: auto; top: 11%; }
+  .lado-barbearia .lado-texto { bottom: auto; top: 17%; }
   .lado-salao .lado-texto { bottom: 5rem; }
   .lado-botao { padding: .6rem 1.1rem; font-size: .92rem; }
   .lamina { clip-path: polygon(0 54%, 100% 46%, 100% calc(46% + 4px), 0 calc(54% + 4px)); }
 }
 
-/* ---------- Barbearia: abertura ---------- */
-.abertura-barbearia { position: relative; display: flex; align-items: center; min-height: min(calc(100svh - var(--topo, 80px)), 780px); overflow: hidden; background: var(--marinho); }
-.abertura-barbearia > img, .poste { position: absolute; inset: 0 0 0 auto; width: 54%; height: 100%; }
-.abertura-barbearia > img { object-fit: cover; object-position: 50% 30%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 6% 100%); view-transition-name: foto-barbearia; }
-.poste { clip-path: polygon(23.2% 0, 24.2% 0, 6.2% 100%, 5.2% 100%); background: #fff; }
-.abertura-barbearia .container { position: relative; }
-.abertura-barbearia .abertura-texto { max-width: min(47%, 540px); }
-.abertura-barbearia h1 { position: relative; font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.2rem; }
-.fatiado::before, .fatiado::after { content: attr(data-texto) / ""; position: absolute; inset: 0; visibility: hidden; color: var(--texto); }
-.fatiado::before { clip-path: polygon(-5% -5%, 105% -5%, 105% 38%, -5% 62%); }
-.fatiado::after { clip-path: polygon(-5% 62%, 105% 38%, 105% 110%, -5% 110%); }
-@media (max-width: 700px) {
-  .abertura-barbearia { align-items: flex-end; min-height: calc(100svh - var(--topo, 66px)); }
-  .abertura-barbearia > img { inset: 0 0 auto; width: 100%; height: 54%; object-position: 50% 20%; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
-  .poste { inset: 0 0 auto; width: 100%; height: 54%; clip-path: polygon(0 99%, 100% 85%, 100% 86%, 0 100%); }
-  .abertura-barbearia .container { padding-block: 1rem 1.5rem; }
-  .abertura-barbearia .abertura-texto { max-width: none; }
-  .abertura-barbearia h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); margin-bottom: .7rem; }
-}
-
-/* ---------- Salão: abertura ---------- */
-.abertura-salao { position: relative; overflow: hidden; isolation: isolate; background: #fbe3ea; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+/* ---------- Salão: escolha do tom ---------- */
+.tons-salao { position: relative; overflow: hidden; isolation: isolate; background: #fbe3ea; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
 .fios { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .fios path { fill: none; stroke: var(--tom); stroke-width: 3; opacity: calc(.28 + var(--i) * .03); transition: stroke .8s ease calc(var(--i) * 25ms); }
-.abertura-grade { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
-.abertura-salao h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.04; margin-bottom: 1rem; }
-.abertura-salao .contorno { background: #fffafb; }
-.arco { position: relative; justify-self: center; width: min(100%, 430px); aspect-ratio: 3 / 4.1; overflow: hidden; border-radius: 999px 999px 28px 28px; box-shadow: 0 24px 60px rgb(122 31 69 / .28); view-transition-name: foto-salao; }
+.tons-grade { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
+.tons-salao h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 1rem; }
+.tons-salao .contorno { background: #fffafb; }
+.arco { position: relative; justify-self: center; width: min(100%, 430px); aspect-ratio: 3 / 4.1; overflow: hidden; border-radius: 999px 999px 28px 28px; box-shadow: 0 24px 60px rgb(122 31 69 / .28); }
 .arco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .7s ease; }
 .arco img.atual { opacity: 1; }
 .arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .55) 50%, transparent 62%); mix-blend-mode: soft-light; translate: -110% 0; }
@@ -88,10 +67,10 @@
 .tons button[aria-pressed="true"] { outline: 3px solid var(--acento); outline-offset: 1px; }
 .tom-legenda { flex-basis: 100%; font-weight: 700; }
 @media (max-width: 700px) {
-  .abertura-grade { grid-template-columns: 1fr; gap: 1.2rem; }
+  .tons-grade { grid-template-columns: 1fr; gap: 1.2rem; }
   .fios { height: 56%; mask-image: linear-gradient(#000 65%, transparent 88%); }
   .arco { order: -1; width: 74%; aspect-ratio: 1 / 1.08; }
-  .abertura-salao h1 { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
+  .tons-salao h2 { font-size: 2rem; }
 }
 
 /* ---------- Faixa de trabalhos ---------- */
@@ -194,7 +173,6 @@ main .cartao, main details { background: color-mix(in srgb, var(--superficie) 80
     .combo-fotos img:first-child { --de: -70px; }
     .combo-fotos img:last-child { --de: 70px; }
   }
-  ::view-transition-group(foto-barbearia), ::view-transition-group(foto-salao) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 }
 @keyframes descer { from { transform: translateY(-100%); } }
 @keyframes assentar { from { scale: 1.14; } }

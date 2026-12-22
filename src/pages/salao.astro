@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import AberturaSalao from '../components/salao/AberturaSalao.astro';
-import NavSecoes from '../components/comuns/NavSecoes.astro';
+import BotaoWhatsApp from '../components/comuns/BotaoWhatsApp.astro';
+import Aberto from '../components/comuns/Aberto.astro';
+import Destaques from '../components/comuns/Destaques.astro';
+import Passos from '../components/comuns/Passos.astro';
+import Tons from '../components/salao/Tons.astro';
 import TabelaServicos from '../components/comuns/TabelaServicos.astro';
 import Guia from '../components/comuns/Guia.astro';
 import Trabalhos from '../components/comuns/Trabalhos.astro';
@@ -14,14 +17,36 @@ import { faq } from '../data/faq.js';
 import { negocio, profissionais, preenchido } from '../data/negocio.js';
 
 const p = profissionais.salao;
+const secoes = [['tons', 'Tons'], ['galeria', 'Trabalhos'], ['precos', 'Preços'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
+const foto = (nome) => `/imagens/salao/${nome}.jpg`;
+const destaques = [
+  { servico: 'Coloração', foto: foto('ruivo'), alt: 'Cabelo ruivo liso e brilhante' },
+  { servico: 'Luzes', foto: foto('loiro-longo'), alt: 'Cabelo loiro longo em camadas' },
+  { servico: 'Escova e prancha', foto: foto('ondas'), alt: 'Cabelo escuro longo com pontas onduladas' },
+];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
 ---
-<Base tema="salao" titulo={`Salão de cabeleireiro${cidade} | ${nome}`} descricao={`Hidratação, luzes, coloração, alisamento e penteados no Jardim Munhoz Junior${cidade}.`} negocios={['salao']}>
-  <AberturaSalao />
-  <NavSecoes itens={[['galeria', 'Trabalhos'], ['precos', 'Preços'], ['estilos', 'Mechas'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']]} />
+<Base tema="salao" titulo={`Salão de cabeleireiro${cidade} | ${nome}`} descricao={`Hidratação, luzes, coloração, alisamento e penteados no Jardim Munhoz Junior${cidade}.`} negocios={['salao']} secoes={secoes}>
+  <section class="abertura abertura-salao">
+    <img class="objeto prancha" src="/imagens/salao/prancha.webp" alt="" width="216" height="700" />
+    <img class="objeto escova" src="/imagens/salao/escova.webp" alt="" width="259" height="620" />
+    <img class="objeto secador" src="/imagens/salao/secador.webp" alt="" width="572" height="720" />
+    <div class="abertura-texto">
+      <h1>Cuidado com os seus fios, no seu tempo</h1>
+      <p>Corte, cor, tratamentos e penteados{preenchido(p.nome) ? ` com ${p.nome}` : ''}.</p>
+      <Aberto quem="salao" />
+      <div class="acoes">
+        <BotaoWhatsApp quem="salao">Agendar horário</BotaoWhatsApp>
+        <a class="botao contorno" href="#precos">Ver preços</a>
+      </div>
+    </div>
+  </section>
+  <Destaques quem="salao" itens={destaques} tabela={tabela} />
+  <Tons />
   <Trabalhos quem="salao" titulo="Resultados da Bia" itens={galeria} chamada="Quero assim" />
   <TabelaServicos quem="salao" grupos={tabela} />
+  <Passos quem="salao" foto={foto('castanho')} alt="Cabelo castanho liso com brilho" />
   <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
   <section class="cachos" aria-labelledby="t-produtos">
     <img src="/imagens/salao/produtos-cachos.jpg" alt="Linha de produtos Mestre dos Cachos no balcão do salão" loading="lazy" width="1400" height="800" />

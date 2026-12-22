@@ -31,15 +31,7 @@ address + h3 { margin-top: 1rem; }
 .botao[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); }
 .acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-.topo { background: var(--superficie); border-bottom: 1px solid var(--linha); }
-.topo-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
-.marca { font-family: var(--fonte-titulo); font-size: 1.4rem; font-weight: 700; color: var(--texto); text-decoration: none; }
-.aviso { display: block; font-size: .78rem; color: var(--suave); }
-.abas { display: flex; gap: .5rem; }
-.abas a { padding: .55rem 1.2rem; border: 1px solid var(--linha); border-radius: 999px; color: var(--texto); text-decoration: none; font-weight: 700; }
-.abas a[aria-current="page"] { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 
-.filtros { margin-bottom: 1rem; }
 
 
 details { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: .9rem 1.1rem; margin-bottom: .6rem; }

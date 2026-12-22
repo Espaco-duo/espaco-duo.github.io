@@ -14,6 +14,7 @@ const ler = () => {
   } catch { return []; }
 };
 let itens = ler();
+let apagados = []; // guarda o pedido limpo, para poder desfazer
 
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch {} };
 const achar = (quem, nome) => itens.find((i) => i.quem === quem && i.nome === nome);
@@ -84,6 +85,10 @@ function desenhar() {
     secao.querySelector('.subtotal').textContent = `Subtotal: ${totalTexto(lista)}`;
   }
 
+  const limpar = document.getElementById('limpar');
+  if (itens.length) apagados = [];
+  limpar.hidden = !itens.length && !apagados.length;
+  limpar.textContent = itens.length ? 'Limpar tudo' : 'Pedido limpo. Desfazer';
   document.getElementById('vazio').hidden = itens.length > 0;
   document.getElementById('dois-envios').hidden = grupos.length < 2;
   junto.hidden = grupos.length < 2;
@@ -104,6 +109,8 @@ for (const quem of Object.keys(config)) {
     }
   });
 }
+
+janela.addEventListener('close', () => { apagados = []; desenhar(); });
 
 function atualizar() {
   salvar();
@@ -131,6 +138,10 @@ document.addEventListener('click', (e) => {
       void abrir.offsetWidth; // reinicia a animação
       abrir.classList.add('pulou');
     }
+    atualizar();
+  } else if (e.target.closest('#limpar')) {
+    if (itens.length) [apagados, itens] = [itens, []];
+    else [itens, apagados] = [apagados, []];
     atualizar();
   } else if (e.target.closest('#abrir-carrinho')) janela.showModal();
   else if (e.target === janela || e.target.closest('[data-fechar-carrinho]')) janela.close();
