@@ -1,6 +1,6 @@
 /* Aberturas, faixa de fotos e blocos de cor. O corte inclinado é a marca do Espaço Duo. */
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-:root { --marinho: #0b1331; --vinho: #7a1f45; --azul: #5b8cff; --vermelho: #d8323f; }
+:root { --folga: 1rem; --marinho: #0b1331; --vinho: #7a1f45; --azul: #5b8cff; --vermelho: #d8323f; }
 
 .aberto { display: flex; align-items: center; gap: .55rem; margin: 0 0 1rem; font-weight: 700; }
 .aberto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .45; }
@@ -101,7 +101,7 @@
 .setas { display: flex; gap: .5rem; }
 .setas button { width: 48px; height: 48px; border: 1px solid var(--acento); border-radius: 50%; background: transparent; color: var(--texto); font-size: 1.2rem; cursor: pointer; }
 .setas button:disabled { opacity: .35; cursor: default; }
-.faixa { display: flex; gap: 1rem; margin: 0; padding: 0 max(1rem, (100vw - 1100px) / 2) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(1rem, (100vw - 1100px) / 2); scrollbar-width: none; }
+.faixa { display: flex; gap: 1rem; margin: 0; padding: 0 max(var(--folga), (100vw - 1100px) / 2) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--folga), (100vw - 1100px) / 2); scrollbar-width: none; }
 .faixa li { position: relative; flex: 0 0 clamp(250px, 27vw, 350px); scroll-snap-align: start; }
 .faixa [data-ampliar] { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--raio); overflow: hidden; background: none; cursor: zoom-in; }
 .faixa img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; }
@@ -137,7 +137,7 @@
 @media (min-width: 800px) { .degrade-grade { grid-template-columns: 1fr 1.1fr; } }
 
 /* ---------- Salão: produtos ---------- */
-.cachos { position: relative; width: min(1100px, 100% - 2rem); margin: clamp(1.5rem, 4vw, 3rem) auto; overflow: hidden; border-radius: var(--raio); }
+.cachos { position: relative; width: min(1100px, 100% - 2 * var(--folga)); margin: clamp(1.5rem, 4vw, 3rem) auto; overflow: hidden; border-radius: var(--raio); }
 .cachos img { width: 100%; height: clamp(260px, 42vw, 480px); object-fit: cover; object-position: 50% 65%; }
 .cachos h2 { position: absolute; left: 0; bottom: 0; margin: 0; padding: .9rem 1.8rem .5rem 0; border-radius: 0 28px 0 0; background: var(--fundo); }
 
@@ -151,6 +151,8 @@
 @media (min-width: 800px) { .combo-grade { grid-template-columns: 1.1fr 1fr; } }
 
 /* ---------- Desenho que acompanha a rolagem, atrás do conteúdo ---------- */
+/* margem lateral maior no computador, para o desenho caber */
+@media (min-width: 900px) { [data-theme="barbearia"], [data-theme="salao"] { --folga: 6.5rem; } }
 /* espaço para o desenho passar entre as seções */
 main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.6rem, 5.5vw, 4.6rem); }
 #caminho { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }

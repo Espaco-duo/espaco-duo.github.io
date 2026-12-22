@@ -16,7 +16,7 @@ img { max-width: 100%; height: auto; display: block; }
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 .pular { position: absolute; left: -999px; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--superficie); padding: .5rem 1rem; }
-.container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+.container { width: min(1100px, 100% - 2 * var(--folga)); margin-inline: auto; }
 .secao { padding-block: 2.5rem; }
 .secao h2 { margin-bottom: 1.1rem; }
 .sobretitulo { color: var(--acento-texto); text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; font-weight: 700; }

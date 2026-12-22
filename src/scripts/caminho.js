@@ -28,7 +28,7 @@ if (secoes.length) {
     tela.height = altura * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const margem = (largura - Math.min(1100, largura - 32)) / 2;
+    const margem = (largura - document.querySelector('main .secao').clientWidth) / 2;
     raio = margem < 60 ? 6 : Math.min(22, margem * 0.2);
     const borda = margem < 60 ? raio + 2 : margem / 2;
     const lados = [largura - borda, borda];
