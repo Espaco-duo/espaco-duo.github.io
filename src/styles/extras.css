@@ -42,19 +42,6 @@ a.linha-servico:hover, a.linha-servico:active { background: color-mix(in srgb, v
 
 .construcao { margin: 0; padding: .35rem 1rem; text-align: center; font-size: .8rem; font-weight: 700; background: var(--acento); color: var(--sobre-acento); }
 
-/* Desenhos decorativos (atrás do conteúdo, sem atrapalhar o toque) */
-.com-enfeite { position: relative; isolation: isolate; }
-.enfeite { --margem: calc((100% - 100vw) / 2 + 1.25rem); position: absolute; z-index: -1; width: clamp(64px, 9vw, 140px); color: var(--acento-texto); pointer-events: none; opacity: 0; scale: .4; }
-.enfeite svg { display: block; width: 100%; }
-.enfeite.aparece { opacity: .55; scale: 1; }
-.enfeite.direita { right: max(-190px, var(--margem)); }
-.enfeite.esquerda { left: max(-190px, var(--margem)); }
-@media (max-width: 1420px) { .enfeite { display: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  .enfeite { transition: opacity .7s ease, scale .7s cubic-bezier(.2, 1.6, .4, 1), rotate .7s ease; rotate: -60deg; }
-  .enfeite.aparece { rotate: 0deg; }
-}
-
 .compartilhar { margin-top: .5rem; }
 .privacidade { font-size: .8rem; color: var(--suave); }
 

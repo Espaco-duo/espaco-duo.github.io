@@ -20,9 +20,9 @@
 .lado-texto { position: absolute; z-index: 1; bottom: 5.5rem; display: grid; gap: .5rem; justify-items: start; }
 .lado-barbearia .lado-texto { left: max(1.25rem, 6vw); }
 .lado-salao .lado-texto { right: max(1.25rem, 6vw); text-align: right; justify-items: end; }
-.lado strong { font-size: clamp(3.2rem, 8.5vw, 8rem); line-height: .9; }
-.lado-barbearia strong { font-family: "Big Shoulders Variable", sans-serif; font-weight: 900; text-transform: uppercase; }
-.lado-salao strong { font-family: "Playfair Display Variable", Georgia, serif; font-style: italic; font-weight: 600; }
+.lado strong { font-size: clamp(2.6rem, 6.2vw, 5.8rem); line-height: 1; }
+.lado-barbearia strong { font-family: "Archivo Variable", sans-serif; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
+.lado-salao strong { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
 .lado-botao { margin-top: .5rem; padding: .75rem 1.4rem; border-radius: 999px; background: #fff; font-weight: 800; }
 .lado-barbearia .lado-botao { color: #1d3c8f; }
 .lado-salao .lado-botao { color: var(--vinho); }
@@ -59,17 +59,17 @@
 .poste { clip-path: polygon(19% 0, 24% 0, 6% 100%, 1% 100%); background: repeating-linear-gradient(-45deg, #fff 0 22px, var(--vermelho) 22px 44px, #fff 44px 66px, #2b57c9 66px 88px); background-size: 100% calc(100% + 125px); }
 .abertura-barbearia .container { position: relative; }
 .abertura-barbearia .abertura-texto { max-width: min(47%, 540px); }
-.abertura-barbearia h1 { position: relative; font-size: clamp(3.4rem, 8vw, 7rem); line-height: .88; margin-bottom: 1.2rem; }
+.abertura-barbearia h1 { position: relative; font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.2rem; }
 .fatiado::before, .fatiado::after { content: attr(data-texto) / ""; position: absolute; inset: 0; visibility: hidden; color: var(--texto); }
 .fatiado::before { clip-path: polygon(-5% -5%, 105% -5%, 105% 38%, -5% 62%); }
 .fatiado::after { clip-path: polygon(-5% 62%, 105% 38%, 105% 110%, -5% 110%); }
 @media (max-width: 700px) {
   .abertura-barbearia { align-items: flex-end; min-height: calc(100svh - var(--topo, 66px) - 76px); }
-  .abertura-barbearia > img { inset: 0 0 auto; width: 100%; height: 46%; object-position: 50% 20%; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
-  .poste { inset: 0 0 auto; width: 100%; height: 46%; clip-path: polygon(0 100%, 100% 86%, 100% 89.5%, 0 103.5%); }
+  .abertura-barbearia > img { inset: 0 0 auto; width: 100%; height: 54%; object-position: 50% 20%; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+  .poste { inset: 0 0 auto; width: 100%; height: 54%; clip-path: polygon(0 100%, 100% 86%, 100% 89.5%, 0 103.5%); }
   .abertura-barbearia .container { padding-block: 1rem 1.5rem; }
   .abertura-barbearia .abertura-texto { max-width: none; }
-  .abertura-barbearia h1 { font-size: clamp(3rem, 15vw, 4.4rem); margin-bottom: .7rem; }
+  .abertura-barbearia h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); margin-bottom: .7rem; }
 }
 
 /* ---------- Salão: abertura ---------- */
@@ -109,18 +109,19 @@
 @media (max-width: 700px) { .setas { display: none; } .faixa li { flex-basis: 74vw; scroll-snap-align: center; } }
 
 /* ---------- Barbearia: plano e degradê ---------- */
-.clube { background: #2b57c9; color: #fff; padding-block: clamp(2.5rem, 7vw, 5rem); clip-path: polygon(0 2.5vw, 100% 0, 100% calc(100% - 2.5vw), 0 100%); }
+/* o plano como um cartão de cliente que vai sendo carimbado */
 .clube-grade { display: grid; gap: 2rem; align-items: center; }
-.clube ul { padding-left: 1.2rem; margin: 0 0 1.5rem; font-size: 1.1rem; }
-.clube .botao { background: #fff; border-color: #fff; color: #17317c; }
-.clube-valor p { margin: 0; }
-.clube-valor strong { display: block; font: 900 clamp(5rem, 13vw, 9rem)/.9 var(--fonte-titulo); }
-.clube-valor small { font-size: 1.05rem; font-weight: 700; }
-.semanas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: 1rem 0 .75rem; padding: 0; list-style: none; }
-.semanas li { padding: .5rem; border-radius: 8px; background: #fff; color: #17317c; text-align: center; font-weight: 800; }
-@media (min-width: 800px) { .clube-grade { grid-template-columns: 1fr 1fr; } }
+.clube-grade ul { padding-left: 1.2rem; margin: 0 0 1.5rem; font-size: 1.1rem; }
+.passe { position: relative; overflow: hidden; width: min(100%, 460px); margin-inline: auto; padding: 2.4rem 1.6rem 1.4rem; border-radius: 20px; background: #fff; color: #10193d; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
+.passe::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: repeating-linear-gradient(-45deg, #fff 0 10px, var(--vermelho) 10px 20px, #fff 20px 30px, #2b57c9 30px 40px); background-size: 56.57px 100%; }
+.passe p { margin: 0; }
+.passe-topo { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.passe-topo strong { font: 800 2.2rem/1 var(--fonte-titulo); letter-spacing: -.02em; }
+.carimbos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.4rem 0 1.1rem; padding: 0; list-style: none; }
+.carimbos li { display: grid; place-items: center; aspect-ratio: 1; border: 2px dashed #a9b5da; border-radius: 50%; }
+.carimbos svg { width: 62%; color: var(--vermelho); fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; rotate: -14deg; }
+@media (min-width: 800px) { .clube-grade { grid-template-columns: 1fr 1.1fr; } }
 
-.degrade { padding-block: clamp(2.5rem, 7vw, 5rem) 1rem; }
 .degrade-grade { display: grid; gap: 1.5rem 4rem; align-items: center; }
 .degrade svg { width: min(100%, 400px); max-height: 62vh; margin-inline: auto; display: block; }
 .degrade .capa { fill: #2b57c9; }
@@ -129,26 +130,30 @@
 .maquina-linha { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 6; transform: translateY(calc(var(--sobe, -34px) - 14px)); }
 .corte-altura { transform: translateY(var(--sobe, -34px)); }
 .opcoes { display: flex; gap: .5rem; margin: 1.25rem 0; }
-.opcoes button { flex: 1; max-width: 150px; min-height: 52px; border: 2px solid var(--acento); border-radius: 12px; background: transparent; color: var(--texto); font: 800 1.3rem var(--fonte-titulo); cursor: pointer; }
+.opcoes button { flex: 1; max-width: 150px; min-height: 52px; border: 2px solid var(--acento); border-radius: 12px; background: transparent; color: var(--texto); font: 700 1.05rem var(--fonte); cursor: pointer; }
 .opcoes button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); }
 .degrade-texto { min-height: 3.2em; font-size: 1.1rem; }
 .degrade .preco { margin-bottom: 1.25rem; }
 @media (min-width: 800px) { .degrade-grade { grid-template-columns: 1fr 1.1fr; } }
 
 /* ---------- Salão: produtos ---------- */
-.cachos { position: relative; width: min(1100px, 100% - 2rem); margin: 2rem auto; overflow: hidden; border-radius: var(--raio); }
+.cachos { position: relative; width: min(1100px, 100% - 2rem); margin: clamp(1.5rem, 4vw, 3rem) auto; overflow: hidden; border-radius: var(--raio); }
 .cachos img { width: 100%; height: clamp(260px, 42vw, 480px); object-fit: cover; object-position: 50% 65%; }
 .cachos h2 { position: absolute; left: 0; bottom: 0; margin: 0; padding: .9rem 1.8rem .5rem 0; border-radius: 0 28px 0 0; background: var(--fundo); }
 
-/* ---------- Combo Família: as duas cores cortadas ---------- */
-.combo { margin-block: 2.5rem; padding-block: clamp(3rem, 8vw, 6rem); color: #fff; background: linear-gradient(100deg, #1d3c8f 50%, #fff 50% calc(50% + 5px), var(--vinho) calc(50% + 5px)); text-align: center; }
-.combo h2, [data-theme] .combo h2 { display: inline-block; margin: 0; padding: .45rem 1.4rem; border-radius: 999px; background: #fff; color: #1d1b26; font: 800 1.1rem var(--fonte); text-transform: none; }
-.combo-frase { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 8vw, 7rem); align-items: center; font-size: clamp(1.8rem, 5vw, 3.8rem); line-height: 1.02; margin-block: 1.5rem; text-wrap: balance; }
-.combo-frase span:first-child { font-family: "Big Shoulders Variable", sans-serif; font-weight: 900; text-transform: uppercase; }
-.combo-frase span:last-child { font-family: "Playfair Display Variable", Georgia, serif; font-style: italic; }
-.combo p:not(.combo-frase) { width: fit-content; margin-inline: auto; padding: .25rem 1rem; border-radius: 999px; background: #1d1b26; font-weight: 600; }
-.combo .acoes { justify-content: center; }
-.combo .botao { background: #fff; border-color: #fff; color: #1d1b26; }
+/* ---------- Combo Família: as duas fotos se encontram ---------- */
+.combo-grade { display: grid; gap: 2rem 4rem; align-items: center; }
+.combo-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.combo-fotos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%; border-radius: 20px; }
+.combo-fotos img:last-child { margin-top: 2.5rem; }
+.combo-fotos img:first-child { margin-bottom: 2.5rem; }
+.combo-grade p { font-size: 1.1rem; max-width: 34ch; }
+@media (min-width: 800px) { .combo-grade { grid-template-columns: 1.1fr 1fr; } }
+
+/* ---------- Desenho que acompanha a rolagem, atrás do conteúdo ---------- */
+/* espaço para o desenho passar entre as seções */
+main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.6rem, 5.5vw, 4.6rem); }
+#caminho { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .rodape { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -165,6 +170,9 @@
   .fatiado::before { animation: fatia-cima 1.3s cubic-bezier(.6,0,.2,1) both; }
   .fatiado::after { animation: fatia-baixo 1.3s cubic-bezier(.6,0,.2,1) both; }
   .poste { animation: poste 5s linear infinite; }
+  .passe::before { animation: faixa 2.5s linear infinite; }
+  .passe:not(.carimbado) .carimbos svg { opacity: 0; }
+  .passe.carimbado .carimbos svg { animation: carimbar .45s cubic-bezier(.3,1.5,.5,1) calc(var(--n) * .3s + .2s) both; }
 
   /* os fios se desenham e continuam balançando */
   .fios path { stroke-dasharray: 1; animation: desenhar 2.2s cubic-bezier(.4,0,.2,1) calc(var(--i) * 50ms) both, balancar 7s ease-in-out calc(var(--i) * -160ms) infinite alternate; }
@@ -178,14 +186,9 @@
   .corte-altura, .maquina-linha { transition: transform .9s cubic-bezier(.5,0,.2,1); }
 
   @supports (animation-timeline: view()) {
-    .semanas li { animation: carimbo linear both; animation-timeline: view(); animation-range: entry 60% entry 200%; }
-    .semanas li:nth-child(2) { animation-range: entry 100% entry 260%; }
-    .semanas li:nth-child(3) { animation-range: entry 140% entry 320%; }
-    .semanas li:nth-child(4) { animation-range: entry 180% entry 380%; }
-    .combo-frase span { animation: juntar linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    .combo-frase span:first-child { --de: -14vw; }
-    .combo-frase span:last-child { --de: 14vw; }
-    .combo { overflow: clip; }
+    .combo-fotos img { animation: juntar linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .combo-fotos img:first-child { --de: -70px; }
+    .combo-fotos img:last-child { --de: 70px; }
   }
   ::view-transition-group(foto-barbearia), ::view-transition-group(foto-salao) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 }
@@ -199,5 +202,6 @@
 @keyframes balancar { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
 @keyframes reluzir { to { translate: 110% 0; } }
 @keyframes reluzir-troca { from { translate: -110% 0; } to { translate: 110% 0; } }
-@keyframes carimbo { from { opacity: .2; scale: 1.5; rotate: -8deg; } }
-@keyframes juntar { from { translate: var(--de) 0; } }
+@keyframes carimbar { from { opacity: 0; scale: 2.4; rotate: 20deg; } }
+@keyframes faixa { to { background-position: 56.57px 0; } }
+@keyframes juntar { from { translate: var(--de) 0; opacity: .2; } }

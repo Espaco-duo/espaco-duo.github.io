@@ -1,8 +1,8 @@
 :root {
   --fundo: #f8f7fb; --superficie: #ffffff; --texto: #1d1b26; --suave: #5b5868;
   --linha: #e3e0ec; --acento: #2f2a45; --acento-texto: #4a3f7a; --sobre-acento: #ffffff;
-  --fonte-titulo: "Sora Variable", system-ui, sans-serif;
-  --fonte: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Archivo Variable", system-ui, sans-serif;
+  --fonte: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --raio: 12px;
 }
 *, *::before, *::after { box-sizing: border-box; }

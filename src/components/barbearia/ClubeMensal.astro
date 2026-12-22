@@ -2,17 +2,30 @@
 import BotaoWhatsApp from '../comuns/BotaoWhatsApp.astro';
 import { clube } from '../../data/barbearia.js';
 ---
-<section class="clube" id="clube" aria-labelledby="t-clube">
-  <div class="container clube-grade">
+<section class="secao container" id="clube" aria-labelledby="t-clube">
+  <div class="clube-grade">
     <div>
       <h2 id="t-clube">{clube.nome}</h2>
       <ul>{clube.itens.map((i) => <li>{i}</li>)}</ul>
       <BotaoWhatsApp quem="barbearia" mensagem="Olá! Quero saber sobre o plano mensal da barbearia.">Quero o plano mensal</BotaoWhatsApp>
     </div>
-    <div class="clube-valor">
-      <p><small>a partir de</small><strong>{clube.preco}</strong><small>por mês</small></p>
-      <ol class="semanas" aria-hidden="true"><li>1ª</li><li>2ª</li><li>3ª</li><li>4ª</li></ol>
+    <div class="passe">
+      <div class="passe-topo"><p>A partir de<br /><strong>{clube.preco}</strong></p><p>por mês</p></div>
+      <ol class="carimbos" aria-hidden="true">
+        {[0, 1, 2, 3].map((n) => (
+          <li><svg viewBox="0 0 64 64" style={`--n:${n}`}><circle cx="16" cy="48" r="9" /><circle cx="48" cy="48" r="9" /><path d="M22 41 46 6M42 41 18 6" /></svg></li>
+        ))}
+      </ol>
       <p>Quatro visitas avulsas sairiam por {clube.avulso}.</p>
     </div>
   </div>
 </section>
+<script>
+  // carimba o cartão quando ele aparece na tela
+  const passe = document.querySelector('.passe');
+  new IntersectionObserver((lista, olho) => {
+    if (!lista[0].isIntersecting) return;
+    passe.classList.add('carimbado');
+    olho.disconnect();
+  }, { threshold: 0.6 }).observe(passe);
+</script>
