@@ -1,10 +1,10 @@
 ---
-import { profissionais, temWhatsApp } from '../../data/negocio.js';
+import { profissionais, temWhatsApp, linkInstagram } from '../../data/negocio.js';
 const config = Object.fromEntries(
-  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '' }]),
+  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave) }]),
 );
 ---
-<button type="button" class="abrir-carrinho" id="abrir-carrinho" aria-haspopup="dialog">
+<button type="button" class="abrir-carrinho" id="abrir-carrinho" hidden aria-haspopup="dialog">
   Meu pedido <span id="contador" aria-live="polite">0</span>
 </button>
 <dialog id="carrinho" aria-labelledby="t-carrinho" data-config={JSON.stringify(config)}>
@@ -12,6 +12,7 @@ const config = Object.fromEntries(
     <h2 id="t-carrinho">Meu pedido</h2>
     <button type="button" class="botao contorno" data-fechar-carrinho>Fechar</button>
   </div>
+  <button type="button" class="limpar" id="limpar" hidden>Limpar tudo</button>
   <p id="vazio" class="suave">Nenhum serviço ainda. Toque em + na lista de serviços da <a href="/barbearia#precos">barbearia</a> ou do <a href="/salao#precos">salão</a>.</p>
   <p id="dois-envios" class="alerta" hidden>Você escolheu serviços dos dois lados. São <strong>dois envios separados</strong>: um para a barbearia e outro para o salão. Em cada um, coloque o nome de quem vai ser atendido.</p>
 
@@ -28,7 +29,7 @@ const config = Object.fromEntries(
         </div>
         <label>Dia e horário desejados<input name="quando" placeholder="Ex.: sábado de manhã" /></label>
         {quem === 'salao' && <label>Alergias e histórico capilar<textarea name="saude" rows="2" placeholder="Coloração, alisamento, alergias..."></textarea></label>}
-        <button type="submit" class="botao">{c.numero ? `Enviar para ${c.aba} no WhatsApp` : `Copiar pedido (${c.aba})`}</button>
+        <button type="submit" class="botao">{c.numero ? `Enviar para ${c.aba} no WhatsApp` : 'Copiar pedido e abrir o Instagram'}</button>
       </form>
     </section>
   ))}

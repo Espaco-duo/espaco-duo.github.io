@@ -1,19 +1,25 @@
 ---
 import BotaoWhatsApp from './BotaoWhatsApp.astro';
-import { combo, profissionais, preenchido }from '../../data/negocio.js';
+import { combo, profissionais, preenchido } from '../../data/negocio.js';
 // quem: 'barbearia' ou 'salao'. Sem valor, mostra os dois botões.
 const { quem } = Astro.props;
 const chaves = quem ? [quem] : Object.keys(profissionais);
 ---
 <section class="secao container" aria-labelledby="t-combo">
-  <div class="cartao">
-    <h2 id="t-combo">{combo.titulo}</h2>
-    <p>{combo.texto}</p>
-    {preenchido(combo.condicao) && <p class="preco">{combo.condicao}</p>}
-    <div class="acoes">
-      {chaves.map((c) => (
-        <BotaoWhatsApp quem={c} mensagem={profissionais[c].mensagemCombo}>Pedir combo ({profissionais[c].aba})</BotaoWhatsApp>
-      ))}
+  <div class="combo-grade faixa-vidro">
+    <div class="combo-fotos">
+      <img src="/imagens/barbearia/corte-infantil.jpg" alt="Corte infantil feito na barbearia" loading="lazy" width="800" height="1200" />
+      <img src="/imagens/salao/castanho.jpg" alt="Cabelo castanho com brilho feito no salão" loading="lazy" width="800" height="1200" />
+    </div>
+    <div>
+      <h2 id="t-combo">{combo.titulo}</h2>
+      <p>Enquanto um corta na barbearia, o outro cuida dos cabelos no salão. Mesmo horário, mesmo endereço.</p>
+      {preenchido(combo.condicao) && <p class="preco">{combo.condicao}</p>}
+      <div class="acoes">
+        {chaves.map((c) => (
+          <BotaoWhatsApp quem={c} mensagem={profissionais[c].mensagemCombo}>{quem ? 'Pedir o combo' : `Pedir pela ${c === 'salao' ? 'Bia' : 'barbearia'}`}</BotaoWhatsApp>
+        ))}
+      </div>
     </div>
   </div>
 </section>

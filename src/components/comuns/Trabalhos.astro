@@ -1,0 +1,27 @@
+---
+// Faixa de fotos que desliza. Cada foto leva direto ao pedido daquele resultado.
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+const { quem, titulo, itens, chamada } = Astro.props;
+---
+<section class="trabalhos" id="galeria" aria-labelledby="t-galeria">
+  <div class="container trabalhos-topo">
+    <h2 id="t-galeria">{titulo}</h2>
+    <div class="setas">
+      <button type="button" data-passo="-1" aria-label="Fotos anteriores">←</button>
+      <button type="button" data-passo="1" aria-label="Próximas fotos">→</button>
+    </div>
+  </div>
+  <ul class="faixa" tabindex="0" aria-label={titulo}>
+    {itens.map((i) => (
+      <li>
+        <button type="button" data-ampliar aria-label={`Ampliar foto: ${i.alt}`}>
+          <img src={i.src} alt={i.alt} loading="lazy" width="800" height="1200" />
+        </button>
+        <BotaoWhatsApp quem={quem} classe="quero" mensagem={`Olá! Vi no site e quero um resultado como este: ${i.alt}.\nDia e horário desejados: `}>{chamada}</BotaoWhatsApp>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  import '../../scripts/faixa.js';
+</script>

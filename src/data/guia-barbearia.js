@@ -19,12 +19,16 @@ export const tabela = [
   ] },
 ];
 
+// altura: quanto o degradê sobe no desenho (0 = nuca)
+export const degrades = [
+  { nome: 'Baixo', altura: 0, texto: 'Low fade: discreto, bom para ambiente formal.' },
+  { nome: 'Médio', altura: 34, texto: 'Mid fade: começa na altura da têmpora. Equilibrado e versátil.' },
+  { nome: 'Alto', altura: 66, texto: 'High fade: sobe mais e dá mais contraste.' },
+];
+
 export const estilos = {
-  titulo: 'Qual corte combina com você?',
+  titulo: 'Outros estilos',
   itens: [
-    ['Low fade', 'Degradê baixo, discreto. Bom para quem usa ambiente formal.'],
-    ['Mid fade', 'Começa na altura da têmpora. Equilibrado e versátil.'],
-    ['High fade', 'Degradê alto, com mais contraste.'],
     ['Social', 'Clássico, penteado de lado.'],
     ['Americano', 'Laterais baixas e topo com volume.'],
     ['Barba desenhada', 'Contorno marcado que valoriza o queixo.'],

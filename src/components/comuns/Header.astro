@@ -1,14 +1,17 @@
 ---
 import AbasAmbiente from './AbasAmbiente.astro';
 import { negocio } from '../../data/negocio.js';
-const { atual } = Astro.props;
+// secoes: atalhos da página, mostrados só em telas largas
+const { atual, secoes = [] } = Astro.props;
 ---
 <header class="topo">
-  <div class="container topo-linha">
-    <div>
-      <a class="marca" href="/">{negocio.nome}</a>
-      <span class="aviso">Mesmo espaço, dois ambientes</span>
-    </div>
+  <div class="topo-linha">
+    <a class="marca" href="/">{negocio.nome}</a>
+    {secoes.length > 0 && (
+      <nav class="secoes" aria-label="Seções desta página">
+        <ul>{secoes.map(([id, nome]) => <li><a href={`#${id}`}>{nome}</a></li>)}</ul>
+      </nav>
+    )}
     <AbasAmbiente atual={atual} />
   </div>
 </header>

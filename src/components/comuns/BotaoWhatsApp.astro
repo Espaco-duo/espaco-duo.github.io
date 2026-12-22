@@ -1,7 +1,7 @@
 ---
-import { linkWhatsApp, temWhatsApp } from '../../data/negocio.js';
+import { linkWhatsApp, linkInstagram, temWhatsApp } from '../../data/negocio.js';
 const { quem, mensagem, classe = '' } = Astro.props;
+// Sem WhatsApp cadastrado, o botão leva ao Instagram em vez de ficar parado.
+const destino = temWhatsApp(quem) ? linkWhatsApp(quem, mensagem) : linkInstagram(quem);
 ---
-{temWhatsApp(quem)
-  ? <a class:list={['botao', 'brilho', classe]} href={linkWhatsApp(quem, mensagem)} target="_blank" rel="noopener"><slot /></a>
-  : <span class:list={['botao', 'desativado', classe]}>WhatsApp do salão em breve</span>}
+<a class:list={['botao', 'brilho', classe]} href={destino} target="_blank" rel="noopener"><slot /></a>

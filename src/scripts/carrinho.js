@@ -14,6 +14,7 @@ const ler = () => {
   } catch { return []; }
 };
 let itens = ler();
+let apagados = []; // guarda o pedido limpo, para poder desfazer
 
 const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch {} };
 const achar = (quem, nome) => itens.find((i) => i.quem === quem && i.nome === nome);
@@ -84,6 +85,10 @@ function desenhar() {
     secao.querySelector('.subtotal').textContent = `Subtotal: ${totalTexto(lista)}`;
   }
 
+  const limpar = document.getElementById('limpar');
+  if (itens.length) apagados = [];
+  limpar.hidden = !itens.length && !apagados.length;
+  limpar.textContent = itens.length ? 'Limpar tudo' : 'Pedido limpo. Desfazer';
   document.getElementById('vazio').hidden = itens.length > 0;
   document.getElementById('dois-envios').hidden = grupos.length < 2;
   junto.hidden = grupos.length < 2;
@@ -94,20 +99,24 @@ for (const quem of Object.keys(config)) {
   bloco(quem).querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const botao = e.submitter ?? e.target.querySelector('[type="submit"]');
-    const { numero, aba } = config[quem];
+    const { numero, aba, instagram } = config[quem];
     if (numero) {
       window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem(quem))}`, '_blank', 'noopener');
       botao.textContent = `WhatsApp aberto ✓ (${aba}) · abrir de novo`;
     } else {
-      try { await navigator.clipboard.writeText(mensagem(quem)); botao.textContent = 'Copiado! WhatsApp do salão em breve'; }
+      try { await navigator.clipboard.writeText(mensagem(quem)); botao.textContent = 'Copiado! Cole na conversa do Instagram'; window.open(instagram, '_blank', 'noopener'); }
       catch { botao.textContent = 'Não foi possível copiar'; }
     }
   });
 }
 
+janela.addEventListener('close', () => { apagados = []; desenhar(); });
+
 function atualizar() {
   salvar();
-  document.getElementById('contador').textContent = itens.reduce((s, i) => s + i.qtd, 0);
+  const total = itens.reduce((s, i) => s + i.qtd, 0);
+  document.getElementById('contador').textContent = total;
+  document.getElementById('abrir-carrinho').hidden = total === 0;
   for (const b of document.querySelectorAll('[data-adicionar]')) {
     const dentro = Boolean(achar(b.dataset.quem, b.dataset.nome));
     b.setAttribute('aria-pressed', String(dentro));
@@ -129,6 +138,10 @@ document.addEventListener('click', (e) => {
       void abrir.offsetWidth; // reinicia a animação
       abrir.classList.add('pulou');
     }
+    atualizar();
+  } else if (e.target.closest('#limpar')) {
+    if (itens.length) [apagados, itens] = [itens, []];
+    else [itens, apagados] = [apagados, []];
     atualizar();
   } else if (e.target.closest('#abrir-carrinho')) janela.showModal();
   else if (e.target === janela || e.target.closest('[data-fechar-carrinho]')) janela.close();

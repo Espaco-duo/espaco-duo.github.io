@@ -12,7 +12,7 @@ if (!reduzir && 'IntersectionObserver' in window) {
     }
   }, { threshold: 0.1 });
 
-  for (const el of document.querySelectorAll('main .secao h2, main .cartao, main .galeria li, main details, main .comparador')) {
+  for (const el of document.querySelectorAll('main .secao h2, main .cartao, main .faixa li, main details')) {
     // só esconde o que ainda está abaixo da tela
     if (el.getBoundingClientRect().top > innerHeight) {
       // cartões vizinhos entram em sequência
@@ -56,6 +56,8 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--topo', `$
 const links = [...document.querySelectorAll('.secoes a')];
 let ativo;
 const aoRolar = () => {
+  // o ícone de contato só aparece depois da abertura, que já tem botão de agendar
+  document.querySelector('.flutuante')?.classList.toggle('visivel', scrollY > innerHeight * 0.6);
   const total = document.documentElement.scrollHeight - innerHeight;
   document.documentElement.style.setProperty('--lido', total > 0 ? scrollY / total : 0);
   const atual = links.filter((a) => document.querySelector(a.hash)?.getBoundingClientRect().top < innerHeight * 0.4).pop();

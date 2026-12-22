@@ -1,0 +1,24 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+const { quem, foto, alt } = Astro.props;
+const passos = [
+  ['Escolha', 'Veja os serviços e os preços na lista.'],
+  ['Adicione', 'Toque em + em cada serviço que quiser.'],
+  ['Confira', 'Abra "Meu pedido" e coloque o seu nome.'],
+  ['Envie', 'Mande a mensagem e combine o horário.'],
+];
+---
+<section class="secao container" id="agendar" aria-labelledby="t-agendar">
+  <h2 id="t-agendar">Agende em quatro passos</h2>
+  <div class="passos-grade">
+    <ol>
+      {passos.map(([titulo, texto], n) => (
+        <li data-n={n + 1}><h3>{titulo}</h3><p>{texto}</p></li>
+      ))}
+    </ol>
+    <div class="passos-foto">
+      <img src={foto} alt={alt} loading="lazy" width="800" height="1200" />
+      <BotaoWhatsApp quem={quem}>Agendar agora</BotaoWhatsApp>
+    </div>
+  </div>
+</section>

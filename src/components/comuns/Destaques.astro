@@ -1,0 +1,22 @@
+---
+// Cartões que sobem sobre a abertura. O preço vem da tabela, para não repetir valores.
+const { quem, itens, tabela } = Astro.props;
+const servicos = tabela.flatMap((g) => g.itens);
+const lista = itens.map((i) => {
+  const [nome, desc, preco] = servicos.find(([n]) => n === i.servico);
+  return { ...i, nome, desc, preco };
+});
+---
+<section class="destaques container" aria-label="Mais pedidos">
+  {lista.map((i) => (
+    <article class="destaque">
+      <img src={i.foto} alt={i.alt} width="800" height="1200" />
+      <h2>{i.nome}</h2>
+      <p>{i.desc}</p>
+      <div>
+        <strong>{i.preco}</strong>
+        <button type="button" class="somar" data-adicionar data-quem={quem} data-nome={i.nome} data-preco={i.preco} aria-pressed="false" aria-label={`Adicionar ${i.nome}`}>+</button>
+      </div>
+    </article>
+  ))}
+</section>

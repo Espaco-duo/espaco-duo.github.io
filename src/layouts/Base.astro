@@ -5,21 +5,22 @@ import '../styles/tema-salao.css';
 import '../styles/extras.css';
 import '../styles/animacoes.css';
 import '../styles/carrinho.css';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/sora';
-import '@fontsource-variable/playfair-display';
-import Tutorial from '../components/comuns/Tutorial.astro';
+import '../styles/duo.css';
+import '../styles/abertura.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/outfit';
 import Carrinho from '../components/comuns/Carrinho.astro';
-import BarraMovel from '../components/comuns/BarraMovel.astro';
+import ContatoFlutuante from '../components/comuns/ContatoFlutuante.astro';
 import Header from '../components/comuns/Header.astro';
 import Footer from '../components/comuns/Footer.astro';
 import SeoSchema from '../components/comuns/SeoSchema.astro';
 
-const { titulo, descricao, tema = 'inicio', negocios = [] } = Astro.props;
+const { titulo, descricao, tema = 'inicio', negocios = [], secoes = [] } = Astro.props;
 const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 // Enquanto não houver domínio definitivo, o site fica fora das buscas e avisa que está em construção.
 const provisorio = !Astro.site;
-const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
+const cores = { barbearia: '#0b1331', salao: '#fffafb', inicio: '#f8f7fb' };
 ---
 <!doctype html>
 <html lang="pt-BR" data-theme={tema}>
@@ -42,11 +43,12 @@ const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <div class="progresso" aria-hidden="true"></div>
+    {tema !== 'inicio' && <canvas id="caminho" aria-hidden="true"></canvas>}
+    <Header atual={tema} secoes={secoes} />
+    <main id="conteudo"><slot /></main>
     {provisorio && <p class="construcao">Site em construção: preços e informações ainda serão confirmados.</p>}
-    <Header atual={tema} />
-    <main id="conteudo"><Tutorial /><slot /></main>
     <Footer />
-    <BarraMovel atual={tema} />
+    {tema !== 'inicio' && <ContatoFlutuante quem={tema} />}
     <Carrinho />
     <dialog id="visor" aria-label="Foto ampliada">
       <img alt="" />
@@ -54,7 +56,7 @@ const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
     </dialog>
     <script>
       import '../scripts/animacoes.js';
-      import '../scripts/enfeites.js';
+      import '../scripts/caminho.js';
     </script>
   </body>
 </html>

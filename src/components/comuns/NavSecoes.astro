@@ -1,8 +1,0 @@
----
-const { itens } = Astro.props;
----
-<nav class="secoes" aria-label="Seções desta página">
-  <ul class="container rolagem">
-    {itens.map(([id, nome]) => <li><a href={`#${id}`}>{nome}</a></li>)}
-  </ul>
-</nav>

@@ -1,11 +1,13 @@
 // Valores informados pelo cliente.
 const img = (nome) => `/imagens/salao/${nome}.jpg`;
 
-export const servicos = [
-  { nome: 'Hidratação', descricao: 'Valor conforme o comprimento.', preco: { tipo: 'faixa', de: 'R$ 50', ate: 'R$ 80' }, imagem: img('hidratacao'), ilustrativa: true },
-  { nome: 'Luzes', descricao: 'Fios iluminados.', preco: { tipo: 'fixo', valor: 'R$ 130' }, imagem: img('loiro-liso') },
-  { nome: 'Coloração', descricao: 'Raiz ou cabelo todo.', preco: {}, imagem: img('ruivo') },
-  { nome: 'Alisamento e escova', descricao: 'Liso com brilho e movimento.', preco: {}, imagem: img('castanho') },
+// Tons da abertura: a cor pinta os fios desenhados e o botão.
+export const tons = [
+  { nome: 'Ruivo', cor: '#9c3328', foto: img('ruivo'), alt: 'Cabelo ruivo liso e brilhante', servico: 'Coloração', preco: 'sob consulta' },
+  { nome: 'Loiro', cor: '#d9a860', foto: img('loiro-longo'), alt: 'Cabelo loiro longo em camadas', servico: 'Luzes', preco: 'R$ 130' },
+  { nome: 'Loiro com mechas', cor: '#a98a55', foto: img('loiro-liso'), alt: 'Cabelo loiro liso com mechas', servico: 'Luzes', preco: 'R$ 130' },
+  { nome: 'Castanho', cor: '#6b3a26', foto: img('castanho'), alt: 'Cabelo castanho liso com brilho', servico: 'Alisamento', preco: 'sob consulta' },
+  { nome: 'Escuro', cor: '#33211f', foto: img('liso-escuro'), alt: 'Cabelo escuro, longo e liso', servico: 'Alisamento', preco: 'sob consulta' },
 ];
 
 export const cronograma = [
