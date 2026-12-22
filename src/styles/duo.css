@@ -11,7 +11,7 @@
 .lado { position: absolute; inset: 0; color: #fff; text-decoration: none; }
 .lado-barbearia { background: var(--marinho); clip-path: polygon(0 0, calc(var(--x) + var(--v)) 0, calc(var(--x) - var(--v)) 100%, 0 100%); }
 .lado-salao { background: var(--vinho); clip-path: polygon(calc(var(--x) + var(--v) + 5px) 0, 100% 0, 100% 100%, calc(var(--x) - var(--v) + 5px) 100%); }
-.lado img { position: absolute; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.lado img { position: absolute; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 32% 60%; }
 .lado-barbearia img { left: 0; }
 .lado-salao img { right: 0; object-position: 58% 60%; }
 .lado::after { content: ""; position: absolute; inset: 38% 0 0; }
@@ -40,7 +40,7 @@
 @media (max-width: 700px) {
   .lado-barbearia { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 54%); }
   .lado-salao { clip-path: polygon(0 calc(54% + 4px), 100% calc(46% + 4px), 100% 100%, 0 100%); }
-  .lado img { width: 100%; height: 56%; object-position: 55% 40%; }
+  .lado img { width: 100%; height: 56%; object-position: 30% 60%; }
   .lado-salao img { top: auto; bottom: 0; object-position: 58% 60%; }
   .lado-barbearia::after { inset: 0; background: linear-gradient(to right, rgb(11 19 49 / .92), rgb(11 19 49 / .5) 50%, transparent 85%); }
   .lado-salao::after { inset: 0; background: linear-gradient(to left, rgb(122 31 69 / .94), rgb(122 31 69 / .5) 50%, transparent 85%); }

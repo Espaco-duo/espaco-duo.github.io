@@ -21,9 +21,9 @@ const p = profissionais.barbearia;
 const secoes = [['galeria', 'Catálogo'], ['precos', 'Serviços'], ['clube', 'Plano'], ['estilos', 'Degradê'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
 const foto = (nome) => `/imagens/ilustra/${nome}.webp`;
 const destaques = [
-  { servico: 'Corte + sobrancelha', foto: foto('destaque-combo'), alt: 'Barbeiro finalizando o corte de um cliente' },
-  { servico: 'Corte', foto: foto('destaque-corte'), alt: 'Cabelo sendo penteado durante o corte' },
-  { servico: 'Corte infantil', foto: foto('destaque-infantil'), alt: 'Menino sorrindo com cabelo cacheado cortado' },
+  { servico: 'Corte + sobrancelha', foto: foto('corte-sobrancelha'), alt: 'Perfil de homem com corte e sobrancelha alinhados' },
+  { servico: 'Corte', foto: foto('corte'), alt: 'Perfil de homem com degradê marcado' },
+  { servico: 'Corte infantil', foto: foto('corte-infantil'), alt: 'Perfil de menino com corte curto' },
 ];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 ---
@@ -46,7 +46,7 @@ const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cid
   <Destaques quem="barbearia" itens={destaques} tabela={tabela} />
   <Trabalhos quem="barbearia" titulo="Feito na cadeira do Luiz" itens={galeria} chamada="Quero esse corte" />
   <TabelaServicos quem="barbearia" grupos={tabela} />
-  <Passos quem="barbearia" foto="/imagens/ilustra/passos-barbearia.webp" alt="Barbeiro alinhando o corte com navalha" />
+  <Passos quem="barbearia" foto="/imagens/ilustra/passos-barbearia.webp" alt="Perfil de homem com corte e barba feitos" />
   <ClubeMensal />
   <Degrade />
   <Guia id="outros" titulo={estilos.titulo} itens={estilos.itens} />

@@ -20,9 +20,9 @@ const p = profissionais.salao;
 const secoes = [['tons', 'Tons'], ['galeria', 'Catálogo'], ['precos', 'Serviços'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
 const foto = (nome) => `/imagens/ilustra/${nome}.webp`;
 const destaques = [
-  { servico: 'Coloração', foto: foto('destaque-cor'), alt: 'Cabelo ruivo preso em um penteado' },
-  { servico: 'Luzes', foto: foto('destaque-luzes'), alt: 'Cabelos loiros ondulados com luzes' },
-  { servico: 'Escova e prancha', foto: foto('destaque-escova'), alt: 'Cabelo loiro sendo modelado' },
+  { servico: 'Coloração', foto: foto('coloracao'), alt: 'Cabelo vermelho visto de costas' },
+  { servico: 'Luzes', foto: foto('mechas-finas'), alt: 'Cabelo ondulado com luzes visto de costas' },
+  { servico: 'Escova e prancha', foto: foto('escova'), alt: 'Cabelo escovado com ondas e presilha' },
 ];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
@@ -46,7 +46,7 @@ const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
   <Tons />
   <Trabalhos quem="salao" titulo="Resultados da Bia" itens={galeria} chamada="Quero assim" />
   <TabelaServicos quem="salao" grupos={tabela} />
-  <Passos quem="salao" foto="/imagens/ilustra/passos-salao.webp" alt="Cabeleireira sorrindo com a cliente na cadeira" />
+  <Passos quem="salao" foto="/imagens/ilustra/passos-salao.webp" alt="Cabelo ondulado com presilha, visto de costas" />
   <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
   <section class="cachos" aria-labelledby="t-produtos">
     <img src="/imagens/salao/produtos-cachos.jpg" alt="Linha de produtos Mestre dos Cachos no balcão do salão" loading="lazy" width="1400" height="800" />
