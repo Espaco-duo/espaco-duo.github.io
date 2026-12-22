@@ -22,7 +22,7 @@
 .lado-salao .lado-texto { right: max(1.25rem, 6vw); text-align: right; justify-items: end; }
 .lado strong { font-size: clamp(2.6rem, 6.2vw, 5.8rem); line-height: 1; }
 .lado-barbearia strong { font-family: "Archivo Variable", sans-serif; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
-.lado-salao strong { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+.lado-salao strong { font-family: "Outfit Variable", sans-serif; font-weight: 600; letter-spacing: -.03em; }
 .lado-botao { margin-top: .5rem; padding: .75rem 1.4rem; border-radius: 999px; background: #fff; font-weight: 800; }
 .lado-barbearia .lado-botao { color: #1d3c8f; }
 .lado-salao .lado-botao { color: var(--vinho); }
@@ -152,10 +152,13 @@
 
 /* ---------- Desenho que acompanha a rolagem, atrás do conteúdo ---------- */
 /* margem lateral maior no computador, para o desenho caber */
-@media (min-width: 900px) { [data-theme="barbearia"], [data-theme="salao"] { --folga: 6.5rem; } }
-/* espaço para o desenho passar entre as seções */
-main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.6rem, 5.5vw, 4.6rem); }
-#caminho { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+@media (min-width: 900px) { [data-theme="barbearia"], [data-theme="salao"] { --folga: 4.5rem; } }
+main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.2rem, 4.5vw, 3.6rem); }
+/* nítido nas laterais e bem apagado onde há texto */
+#caminho { --meio: rgb(0 0 0 / .22); --lado: max(var(--folga), (100vw - 1100px) / 2); position: absolute; left: 0; top: 0; z-index: -1; width: 100%; pointer-events: none; mask-image: linear-gradient(90deg, #000 calc(var(--lado) * .55), var(--meio) calc(var(--lado) + 1.5rem), var(--meio) calc(100% - var(--lado) - 1.5rem), #000 calc(100% - var(--lado) * .55)); }
+[data-theme="salao"] #caminho { --meio: rgb(0 0 0 / .3); }
+/* cartões levemente transparentes deixam o desenho aparecer por trás */
+main .cartao, main details { background: color-mix(in srgb, var(--superficie) 86%, transparent); }
 .rodape { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
