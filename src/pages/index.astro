@@ -5,8 +5,8 @@ import Aberto from '../components/comuns/Aberto.astro';
 import { negocio, profissionais, linkRota } from '../data/negocio.js';
 
 const lados = {
-  barbearia: { foto: '/imagens/barbearia/platinado-risco.jpg', texto: 'Corte e degradê com Luiz Ricardo', preco: 'Corte R$ 35' },
-  salao: { foto: '/imagens/salao/ruivo.jpg', texto: 'Cor, luzes e hidratação com Bia Star', preco: 'Luzes R$ 130' },
+  barbearia: { foto: '/imagens/barbearia/platinado-risco.jpg', texto: 'Corte e degradê com Luiz Ricardo', botao: 'Entrar na barbearia' },
+  salao: { foto: '/imagens/salao/ruivo.jpg', texto: 'Cor, luzes e hidratação com Bia Star', botao: 'Entrar no salão' },
 };
 ---
 <Base titulo={`${negocio.nome} | Barbearia e salão em Osasco`} descricao="Barbearia e salão de cabeleireiro no mesmo endereço, com opção de atendimento no mesmo horário." negocios={['barbearia', 'salao']}>
@@ -17,7 +17,7 @@ const lados = {
         <span class="lado-texto">
           <strong>{p.aba}</strong>
           <span>{lados[chave].texto}</span>
-          <span class="lado-botao">{lados[chave].preco} · Entrar</span>
+          <span class="lado-botao">{lados[chave].botao}</span>
         </span>
       </a>
     ))}

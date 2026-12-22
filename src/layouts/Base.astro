@@ -10,7 +10,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/outfit';
 import Carrinho from '../components/comuns/Carrinho.astro';
-import BarraMovel from '../components/comuns/BarraMovel.astro';
+import ContatoFlutuante from '../components/comuns/ContatoFlutuante.astro';
 import Header from '../components/comuns/Header.astro';
 import Footer from '../components/comuns/Footer.astro';
 import SeoSchema from '../components/comuns/SeoSchema.astro';
@@ -47,7 +47,7 @@ const cores = { barbearia: '#0b1331', salao: '#fffafb', inicio: '#f8f7fb' };
     <Header atual={tema} />
     <main id="conteudo"><slot /></main>
     <Footer />
-    <BarraMovel atual={tema} />
+    {tema !== 'inicio' && <ContatoFlutuante quem={tema} />}
     <Carrinho />
     <dialog id="visor" aria-label="Foto ampliada">
       <img alt="" />

@@ -1,6 +1,6 @@
 /* Aberturas, faixa de fotos e blocos de cor. O corte inclinado é a marca do Espaço Duo. */
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-:root { --folga: 1rem; --marinho: #0b1331; --vinho: #7a1f45; --azul: #5b8cff; --vermelho: #d8323f; }
+:root { --folga: 1rem; --marinho: #0b1331; --vinho: #7a1f45; --azul: #5b8cff; }
 
 .aberto { display: flex; align-items: center; gap: .55rem; margin: 0 0 1rem; font-weight: 700; }
 .aberto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .45; }
@@ -38,7 +38,7 @@
 }
 /* no celular o corte fica deitado: um ambiente em cima, outro embaixo */
 @media (max-width: 700px) {
-  .duo { height: calc(100svh - var(--topo, 66px) - 76px); }
+  .duo { height: calc(100svh - var(--topo, 66px)); }
   .lado-barbearia { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 54%); }
   .lado-salao { clip-path: polygon(0 calc(54% + 4px), 100% calc(46% + 4px), 100% 100%, 0 100%); }
   .lado img { width: 100%; height: 56%; }
@@ -56,7 +56,7 @@
 .abertura-barbearia { position: relative; display: flex; align-items: center; min-height: min(calc(100svh - var(--topo, 80px)), 780px); overflow: hidden; background: var(--marinho); }
 .abertura-barbearia > img, .poste { position: absolute; inset: 0 0 0 auto; width: 54%; height: 100%; }
 .abertura-barbearia > img { object-fit: cover; object-position: 50% 30%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 6% 100%); view-transition-name: foto-barbearia; }
-.poste { clip-path: polygon(19% 0, 24% 0, 6% 100%, 1% 100%); background: repeating-linear-gradient(-45deg, #fff 0 22px, var(--vermelho) 22px 44px, #fff 44px 66px, #2b57c9 66px 88px); background-size: 100% calc(100% + 125px); }
+.poste { clip-path: polygon(23.2% 0, 24.2% 0, 6.2% 100%, 5.2% 100%); background: #fff; }
 .abertura-barbearia .container { position: relative; }
 .abertura-barbearia .abertura-texto { max-width: min(47%, 540px); }
 .abertura-barbearia h1 { position: relative; font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.2rem; }
@@ -64,9 +64,9 @@
 .fatiado::before { clip-path: polygon(-5% -5%, 105% -5%, 105% 38%, -5% 62%); }
 .fatiado::after { clip-path: polygon(-5% 62%, 105% 38%, 105% 110%, -5% 110%); }
 @media (max-width: 700px) {
-  .abertura-barbearia { align-items: flex-end; min-height: calc(100svh - var(--topo, 66px) - 76px); }
+  .abertura-barbearia { align-items: flex-end; min-height: calc(100svh - var(--topo, 66px)); }
   .abertura-barbearia > img { inset: 0 0 auto; width: 100%; height: 54%; object-position: 50% 20%; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
-  .poste { inset: 0 0 auto; width: 100%; height: 54%; clip-path: polygon(0 100%, 100% 86%, 100% 89.5%, 0 103.5%); }
+  .poste { inset: 0 0 auto; width: 100%; height: 54%; clip-path: polygon(0 99%, 100% 85%, 100% 86%, 0 100%); }
   .abertura-barbearia .container { padding-block: 1rem 1.5rem; }
   .abertura-barbearia .abertura-texto { max-width: none; }
   .abertura-barbearia h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); margin-bottom: .7rem; }
@@ -112,14 +112,13 @@
 /* o plano como um cartão de cliente que vai sendo carimbado */
 .clube-grade { display: grid; gap: 2rem; align-items: center; }
 .clube-grade ul { padding-left: 1.2rem; margin: 0 0 1.5rem; font-size: 1.1rem; }
-.passe { position: relative; overflow: hidden; width: min(100%, 460px); margin-inline: auto; padding: 2.4rem 1.6rem 1.4rem; border-radius: 20px; background: #fff; color: #10193d; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
-.passe::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: repeating-linear-gradient(-45deg, #fff 0 10px, var(--vermelho) 10px 20px, #fff 20px 30px, #2b57c9 30px 40px); background-size: 56.57px 100%; }
+.passe { position: relative; overflow: hidden; width: min(100%, 460px); margin-inline: auto; padding: 1.6rem; border-radius: 20px; background: #fff; color: #10193d; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
 .passe p { margin: 0; }
 .passe-topo { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
 .passe-topo strong { font: 800 2.2rem/1 var(--fonte-titulo); letter-spacing: -.02em; }
 .carimbos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.4rem 0 1.1rem; padding: 0; list-style: none; }
 .carimbos li { display: grid; place-items: center; aspect-ratio: 1; border: 2px dashed #a9b5da; border-radius: 50%; }
-.carimbos svg { width: 62%; color: var(--vermelho); fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; rotate: -14deg; }
+.carimbos svg { width: 62%; color: #2b57c9; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; rotate: -14deg; }
 @media (min-width: 800px) { .clube-grade { grid-template-columns: 1fr 1.1fr; } }
 
 .degrade-grade { display: grid; gap: 1.5rem 4rem; align-items: center; }
@@ -156,9 +155,11 @@
 main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.2rem, 4.5vw, 3.6rem); }
 /* nítido nas laterais e bem apagado onde há texto */
 #caminho { --meio: rgb(0 0 0 / .22); --lado: max(var(--folga), (100vw - 1100px) / 2); position: absolute; left: 0; top: 0; z-index: -1; width: 100%; pointer-events: none; mask-image: linear-gradient(90deg, #000 calc(var(--lado) * .55), var(--meio) calc(var(--lado) + 1.5rem), var(--meio) calc(100% - var(--lado) - 1.5rem), #000 calc(100% - var(--lado) * .55)); }
-[data-theme="salao"] #caminho { --meio: rgb(0 0 0 / .3); }
+[data-theme="salao"] #caminho { --meio: rgb(0 0 0 / .36); }
+/* a tesoura é fina e já controla a própria transparência */
+[data-theme="barbearia"] #caminho { mask-image: none; }
 /* cartões levemente transparentes deixam o desenho aparecer por trás */
-main .cartao, main details { background: color-mix(in srgb, var(--superficie) 86%, transparent); }
+main .cartao, main details { background: color-mix(in srgb, var(--superficie) 80%, transparent); }
 .rodape { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -174,8 +175,6 @@ main .cartao, main details { background: color-mix(in srgb, var(--superficie) 86
   .fatiado { animation: esperar 1.3s step-end both; }
   .fatiado::before { animation: fatia-cima 1.3s cubic-bezier(.6,0,.2,1) both; }
   .fatiado::after { animation: fatia-baixo 1.3s cubic-bezier(.6,0,.2,1) both; }
-  .poste { animation: poste 5s linear infinite; }
-  .passe::before { animation: faixa 2.5s linear infinite; }
   .passe:not(.carimbado) .carimbos svg { opacity: 0; }
   .passe.carimbado .carimbos svg { animation: carimbar .45s cubic-bezier(.3,1.5,.5,1) calc(var(--n) * .3s + .2s) both; }
 
@@ -202,11 +201,9 @@ main .cartao, main details { background: color-mix(in srgb, var(--superficie) 86
 @keyframes esperar { from { color: transparent; text-shadow: none; } }
 @keyframes fatia-cima { 0% { visibility: visible; transform: translate(-7%, -5%); opacity: 0; } 35%, 55% { opacity: 1; transform: translate(-4%, -3%); } 99% { visibility: visible; transform: none; } 100% { visibility: hidden; } }
 @keyframes fatia-baixo { 0% { visibility: visible; transform: translate(7%, 5%); opacity: 0; } 35%, 55% { opacity: 1; transform: translate(4%, 3%); } 99% { visibility: visible; transform: none; } 100% { visibility: hidden; } }
-@keyframes poste { to { background-position: 0 -124.45px; } }
 @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes balancar { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
 @keyframes reluzir { to { translate: 110% 0; } }
 @keyframes reluzir-troca { from { translate: -110% 0; } to { translate: 110% 0; } }
 @keyframes carimbar { from { opacity: 0; scale: 2.4; rotate: 20deg; } }
-@keyframes faixa { to { background-position: 56.57px 0; } }
 @keyframes juntar { from { translate: var(--de) 0; opacity: .2; } }
