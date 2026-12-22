@@ -21,9 +21,9 @@ const p = profissionais.barbearia;
 const secoes = [['galeria', 'Catálogo'], ['precos', 'Serviços'], ['clube', 'Plano'], ['estilos', 'Degradê'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
 const foto = (nome) => `/imagens/ilustra/${nome}.webp`;
 const destaques = [
-  { servico: 'Corte + sobrancelha', foto: foto('corte-sobrancelha'), alt: 'Perfil de homem com corte e sobrancelha alinhados' },
+  { servico: 'Corte + sobrancelha', foto: foto('corte-sobrancelha'), alt: 'Homem de frente com corte e sobrancelha feitos' },
   { servico: 'Corte', foto: foto('corte'), alt: 'Perfil de homem com degradê marcado' },
-  { servico: 'Corte infantil', foto: foto('corte-infantil'), alt: 'Perfil de menino com corte curto' },
+  { servico: 'Corte infantil', foto: foto('corte-infantil'), alt: 'Menino de frente com corte curto' },
 ];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 ---
