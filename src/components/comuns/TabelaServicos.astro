@@ -1,9 +1,10 @@
 ---
+import Tutorial from './Tutorial.astro';
 const { quem, grupos } = Astro.props;
 ---
 <section class="secao container" id="precos" aria-labelledby="t-precos" data-galeria>
-  <h2 id="t-precos">Todos os serviços</h2>
-  <p class="suave">Toque em + para montar o seu pedido. Pode escolher vários.</p>
+  <h2 id="t-precos">Monte o seu pedido</h2>
+  <Tutorial />
   <div class="acoes filtros rolagem" role="group" aria-label="Filtrar serviços" hidden>
     {['Todos', ...grupos.map((g) => g.categoria)].map((c, n) => (
       <button type="button" class="botao contorno" data-filtro={c} aria-pressed={n === 0 ? 'true' : 'false'}>{c}</button>

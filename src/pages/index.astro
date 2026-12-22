@@ -1,30 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import ComboFamilia from '../components/comuns/ComboFamilia.astro';
-import { negocio, profissionais } from '../data/negocio.js';
+import Aberto from '../components/comuns/Aberto.astro';
+import { negocio, profissionais, linkRota } from '../data/negocio.js';
 
 const lados = {
-  barbearia: { foto: '/imagens/barbearia/platinado-risco.jpg', texto: 'Luiz Ricardo · cortes e degradê' },
-  salao: { foto: '/imagens/salao/castanho.jpg', texto: 'Bia Star · luzes e hidratação' },
+  barbearia: { foto: '/imagens/barbearia/platinado-risco.jpg', texto: 'Corte e degradê com Luiz Ricardo', preco: 'Corte R$ 35' },
+  salao: { foto: '/imagens/salao/ruivo.jpg', texto: 'Cor, luzes e hidratação com Bia Star', preco: 'Luzes R$ 130' },
 };
 ---
 <Base titulo={`${negocio.nome} | Barbearia e salão em Osasco`} descricao="Barbearia e salão de cabeleireiro no mesmo endereço, com opção de atendimento no mesmo horário." negocios={['barbearia', 'salao']}>
-  <section class="entrada container">
-    <div class="chamada-texto">
-      <h1>{negocio.nome}</h1>
-      <p>Barbearia e salão no mesmo endereço. Toque no seu ambiente.</p>
-    </div>
-    <div class="paineis">
-      {Object.entries(profissionais).map(([chave, p]) => (
-        <a class={`painel painel-${chave}`} href={p.rota}>
-          <img src={lados[chave].foto} alt="" width="900" height="675" />
-          <span class="painel-texto">
-            <strong>{p.aba}</strong>
-            <span>{lados[chave].texto}</span>
-            <span class="painel-botao">Entrar →</span>
-          </span>
-        </a>
-      ))}
+  <section class="duo" aria-label="Escolha o ambiente">
+    {Object.entries(profissionais).map(([chave, p]) => (
+      <a class={`lado lado-${chave}`} href={p.rota}>
+        <img src={lados[chave].foto} alt="" width="800" height="1200" />
+        <span class="lado-texto">
+          <strong>{p.aba}</strong>
+          <span>{lados[chave].texto}</span>
+          <span class="lado-botao">{lados[chave].preco} · Entrar</span>
+        </span>
+      </a>
+    ))}
+    <span class="lamina" aria-hidden="true"></span>
+  </section>
+  <section class="container apresenta">
+    <h1>Barbearia e salão no mesmo endereço, em Osasco</h1>
+    <div>
+      <Aberto quem="barbearia" />
+      <p>{negocio.endereco.rua}, {negocio.endereco.bairro}</p>
+      <a class="botao contorno" href={linkRota()} target="_blank" rel="noopener">Como chegar</a>
     </div>
   </section>
   <ComboFamilia />

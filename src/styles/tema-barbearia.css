@@ -1,12 +1,12 @@
 [data-theme="barbearia"] {
   color-scheme: dark;
-  --fundo: #0d0f14; --superficie: #171a22; --texto: #f4f6fb; --suave: #a6aebe;
-  --linha: #282d3a; --acento: #5b8cff; --acento-texto: #86abff; --sobre-acento: #090b10;
-  --raio: 16px; --fonte-titulo: "Sora Variable", system-ui, sans-serif;
+  --fundo: #0b1331; --superficie: #131e47; --texto: #f4f6fb; --suave: #b3bedb;
+  --linha: #26346a; --acento: #5b8cff; --acento-texto: #86abff; --sobre-acento: #090b10;
+  --raio: 16px; --fonte-titulo: "Big Shoulders Variable", "Sora Variable", system-ui, sans-serif;
 }
 [data-theme="barbearia"] h1,
-[data-theme="barbearia"] h2 { text-transform: uppercase; letter-spacing: -.01em; font-weight: 800; }
-[data-theme="barbearia"] .chamada {
-  background: radial-gradient(circle at 15% 20%, rgb(91 140 255 / .28), transparent 45%), radial-gradient(circle at 90% 90%, rgb(134 92 255 / .18), transparent 45%), #0d0f14;
-}
+[data-theme="barbearia"] h2 { text-transform: uppercase; letter-spacing: 0; font-weight: 900; line-height: .95; }
 [data-theme="barbearia"] .cartao:hover { box-shadow: 0 0 0 1px var(--acento), 0 12px 32px rgb(91 140 255 / .18); }
+[data-theme="barbearia"] h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+[data-theme="barbearia"] h3 { font-size: 1.5rem; font-weight: 800; }
+[data-theme="barbearia"] .marca { font-size: 1.7rem; font-weight: 900; }

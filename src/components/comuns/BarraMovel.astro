@@ -8,7 +8,7 @@ const insta = linkInstagram(quem);
 <nav class="barra-movel" aria-label="Ações rápidas">
   {temWhatsApp(quem)
     ? <a class="principal" href={linkWhatsApp(quem)} target="_blank" rel="noopener">{atual === 'inicio' ? 'Agendar barbearia' : 'Agendar'}</a>
-    : <a class="principal" href="#precos">Ver serviços</a>}
+    : <a class="principal" href="#precos">Montar pedido</a>}
   {insta && <a href={insta} target="_blank" rel="noopener">Instagram</a>}
   <a href={linkRota()} target="_blank" rel="noopener">Como chegar</a>
 </nav>

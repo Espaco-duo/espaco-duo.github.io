@@ -1,14 +1,18 @@
 ---
 import BotaoWhatsApp from '../comuns/BotaoWhatsApp.astro';
 import { clube } from '../../data/barbearia.js';
-import { preenchido } from '../../data/negocio.js';
-const itens = clube.itens.filter(preenchido);
 ---
-<section class="secao container" id="clube" aria-labelledby="t-clube">
-  <div class="cartao">
-    <h2 id="t-clube">{clube.nome}</h2>
-    <p class="preco">A partir de {clube.preco} por mês</p>
-    {itens.length ? <ul>{itens.map((i) => <li>{i}</li>)}</ul> : <p class="suave">Para quem corta sempre. Condições combinadas pelo WhatsApp.</p>}
-    <BotaoWhatsApp quem="barbearia" mensagem="Olá! Quero saber sobre o plano mensal da barbearia.">Quero o plano mensal</BotaoWhatsApp>
+<section class="clube" id="clube" aria-labelledby="t-clube">
+  <div class="container clube-grade">
+    <div>
+      <h2 id="t-clube">{clube.nome}</h2>
+      <ul>{clube.itens.map((i) => <li>{i}</li>)}</ul>
+      <BotaoWhatsApp quem="barbearia" mensagem="Olá! Quero saber sobre o plano mensal da barbearia.">Quero o plano mensal</BotaoWhatsApp>
+    </div>
+    <div class="clube-valor">
+      <p><small>a partir de</small><strong>{clube.preco}</strong><small>por mês</small></p>
+      <ol class="semanas" aria-hidden="true"><li>1ª</li><li>2ª</li><li>3ª</li><li>4ª</li></ol>
+      <p>Quatro visitas avulsas sairiam por {clube.avulso}.</p>
+    </div>
   </div>
 </section>

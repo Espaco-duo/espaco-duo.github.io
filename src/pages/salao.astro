@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import BotaoWhatsApp from '../components/comuns/BotaoWhatsApp.astro';
+import AberturaSalao from '../components/salao/AberturaSalao.astro';
 import NavSecoes from '../components/comuns/NavSecoes.astro';
-import Servicos from '../components/comuns/Servicos.astro';
 import TabelaServicos from '../components/comuns/TabelaServicos.astro';
 import Guia from '../components/comuns/Guia.astro';
-import Galeria from '../components/comuns/Galeria.astro';
+import Trabalhos from '../components/comuns/Trabalhos.astro';
 import ComboFamilia from '../components/comuns/ComboFamilia.astro';
 import Faq from '../components/comuns/Faq.astro';
 import CronogramaCapilar from '../components/salao/CronogramaCapilar.astro';
-import { servicos, galeria } from '../data/salao.js';
+import { galeria } from '../data/salao.js';
 import { tabela, estilos, cuidados } from '../data/guia-salao.js';
 import { faq } from '../data/faq.js';
 import { negocio, profissionais, preenchido } from '../data/negocio.js';
@@ -19,31 +18,17 @@ const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cid
 const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
 ---
 <Base tema="salao" titulo={`Salão de cabeleireiro${cidade} | ${nome}`} descricao={`Hidratação, luzes, coloração, alisamento e penteados no Jardim Munhoz Junior${cidade}.`} negocios={['salao']}>
-  <section class="chamada">
-    <div class="container chamada-grade">
-      <div class="chamada-texto">
-        <p class="sobretitulo">{preenchido(p.nomeAmbiente) ? p.nomeAmbiente : 'Salão de cabeleireiro em Osasco'}</p>
-        <h1>Cuidado com os seus fios, no seu tempo</h1>
-        <p>Corte, cor, tratamentos e penteados{preenchido(p.nome) ? ` com ${p.nome}` : ''}.</p>
-        <div class="acoes">
-          <BotaoWhatsApp quem="salao">Agendar horário</BotaoWhatsApp>
-          <a class="botao contorno" href="#precos">Ver serviços</a>
-        </div>
-      </div>
-      <div class="moldura"><img class="chamada-foto" src="/imagens/salao/castanho.jpg" alt="Cabelo liso e brilhante feito no salão" width="900" height="1200" /></div>
-    </div>
-  </section>
-  <NavSecoes itens={[['destaques', 'Destaques'], ['precos', 'Preços'], ['estilos', 'Mechas'], ['galeria', 'Portfólio'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']]} />
-  <Servicos itens={servicos} />
+  <AberturaSalao />
+  <NavSecoes itens={[['galeria', 'Trabalhos'], ['precos', 'Preços'], ['estilos', 'Mechas'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']]} />
+  <Trabalhos quem="salao" titulo="Resultados da Bia" itens={galeria} chamada="Quero assim" />
   <TabelaServicos quem="salao" grupos={tabela} />
   <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
-  <Galeria titulo="Portfólio" itens={galeria} />
-  <section class="secao container" aria-labelledby="t-produtos">
+  <section class="cachos" aria-labelledby="t-produtos">
+    <img src="/imagens/salao/produtos-cachos.jpg" alt="Linha de produtos Mestre dos Cachos no balcão do salão" loading="lazy" width="1400" height="800" />
     <h2 id="t-produtos">Produtos para cachos</h2>
-    <img class="faixa-foto" src="/imagens/salao/produtos-cachos.jpg" alt="Linha de produtos Mestre dos Cachos no balcão do salão" loading="lazy" width="1400" height="800" />
   </section>
   <CronogramaCapilar />
-  <Guia id="cuidados" titulo={cuidados.titulo} itens={cuidados.itens} />
   <ComboFamilia quem="salao" />
+  <Guia id="cuidados" titulo={cuidados.titulo} itens={cuidados.itens} />
   <Faq itens={faq.salao} />
 </Base>

@@ -5,10 +5,11 @@ import '../styles/tema-salao.css';
 import '../styles/extras.css';
 import '../styles/animacoes.css';
 import '../styles/carrinho.css';
+import '../styles/duo.css';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/sora';
 import '@fontsource-variable/playfair-display';
-import Tutorial from '../components/comuns/Tutorial.astro';
+import '@fontsource-variable/big-shoulders';
 import Carrinho from '../components/comuns/Carrinho.astro';
 import BarraMovel from '../components/comuns/BarraMovel.astro';
 import Header from '../components/comuns/Header.astro';
@@ -19,7 +20,7 @@ const { titulo, descricao, tema = 'inicio', negocios = [] } = Astro.props;
 const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 // Enquanto não houver domínio definitivo, o site fica fora das buscas e avisa que está em construção.
 const provisorio = !Astro.site;
-const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
+const cores = { barbearia: '#0b1331', salao: '#fffafb', inicio: '#f8f7fb' };
 ---
 <!doctype html>
 <html lang="pt-BR" data-theme={tema}>
@@ -44,7 +45,7 @@ const cores = { barbearia: '#0d0f14', salao: '#fffafb', inicio: '#f8f7fb' };
     <div class="progresso" aria-hidden="true"></div>
     {provisorio && <p class="construcao">Site em construção: preços e informações ainda serão confirmados.</p>}
     <Header atual={tema} />
-    <main id="conteudo"><Tutorial /><slot /></main>
+    <main id="conteudo"><slot /></main>
     <Footer />
     <BarraMovel atual={tema} />
     <Carrinho />

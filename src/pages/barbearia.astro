@@ -2,45 +2,47 @@
 import Base from '../layouts/Base.astro';
 import BotaoWhatsApp from '../components/comuns/BotaoWhatsApp.astro';
 import NavSecoes from '../components/comuns/NavSecoes.astro';
-import Servicos from '../components/comuns/Servicos.astro';
+import Aberto from '../components/comuns/Aberto.astro';
 import TabelaServicos from '../components/comuns/TabelaServicos.astro';
 import Guia from '../components/comuns/Guia.astro';
-import Galeria from '../components/comuns/Galeria.astro';
+import Trabalhos from '../components/comuns/Trabalhos.astro';
+import Degrade from '../components/barbearia/Degrade.astro';
 import ComboFamilia from '../components/comuns/ComboFamilia.astro';
 import Faq from '../components/comuns/Faq.astro';
 import ClubeMensal from '../components/barbearia/ClubeMensal.astro';
 import Avaliacoes from '../components/barbearia/Avaliacoes.astro';
-import { servicos, galeria } from '../data/barbearia.js';
+import { galeria } from '../data/barbearia.js';
 import { tabela, estilos, cuidados } from '../data/guia-barbearia.js';
 import { faq } from '../data/faq.js';
-import { negocio, profissionais, preenchido, linkInstagram } from '../data/negocio.js';
+import { negocio, profissionais, preenchido } from '../data/negocio.js';
 
 const p = profissionais.barbearia;
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 ---
 <Base tema="barbearia" titulo={`Barbearia${cidade} | ${p.nomeAmbiente}`} descricao={`Corte, degradê, cavanhaque, sobrancelha e plano mensal no Jardim Munhoz Junior${cidade}. Agende pelo WhatsApp.`} negocios={['barbearia']}>
-  <section class="chamada">
-    <div class="container chamada-grade">
-      <div class="chamada-texto">
-        <p class="sobretitulo">Barbearia Luiz Ricardo · Osasco</p>
-        <h1>Navalha afiada, hora marcada</h1>
-        <p>Corte, barba, cor e cuidados{preenchido(p.nome) ? ` com ${p.nome}` : ''}.</p>
+  <section class="abertura-barbearia">
+    <img src="/imagens/barbearia/platinado-risco.jpg" alt="Corte com degradê e risco feito na barbearia" width="800" height="1200" />
+    <span class="poste" aria-hidden="true"></span>
+    <div class="container">
+      <div class="abertura-texto">
+        <h1 class="fatiado" data-texto="Navalha afiada, hora marcada">Navalha afiada, hora marcada</h1>
+        <p>Corte, barba, cor e cuidados{preenchido(p.nome) ? ` com ${p.nome}` : ''}. Corte de qualquer estilo por R$ 35.</p>
+        <Aberto quem="barbearia" />
         <div class="acoes">
           <BotaoWhatsApp quem="barbearia">Agendar horário</BotaoWhatsApp>
-          <a class="botao contorno" href={linkInstagram('barbearia')} target="_blank" rel="noopener">@{p.instagram}</a>
+          <a class="botao contorno" href="#precos">Ver preços</a>
         </div>
       </div>
-      <div class="moldura"><img class="chamada-foto" src="/imagens/barbearia/platinado-risco.jpg" alt="Corte com degradê e risco feito na barbearia" width="900" height="1200" /></div>
     </div>
   </section>
-  <NavSecoes itens={[['destaques', 'Destaques'], ['precos', 'Preços'], ['clube', 'Plano'], ['estilos', 'Estilos'], ['galeria', 'Galeria'], ['duvidas', 'Dúvidas'], ['local', 'Local']]} />
-  <Servicos itens={servicos} />
+  <NavSecoes itens={[['galeria', 'Trabalhos'], ['precos', 'Preços'], ['clube', 'Plano'], ['estilos', 'Degradê'], ['duvidas', 'Dúvidas'], ['local', 'Local']]} />
+  <Trabalhos quem="barbearia" titulo="Feito na cadeira do Luiz" itens={galeria} chamada="Quero esse corte" />
   <TabelaServicos quem="barbearia" grupos={tabela} />
   <ClubeMensal />
-  <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
-  <Galeria titulo="Galeria" itens={galeria} />
-  <Guia id="cuidados" titulo={cuidados.titulo} itens={cuidados.itens} />
+  <Degrade />
+  <Guia id="outros" titulo={estilos.titulo} itens={estilos.itens} />
   <Avaliacoes />
   <ComboFamilia quem="barbearia" />
+  <Guia id="cuidados" titulo={cuidados.titulo} itens={cuidados.itens} />
   <Faq itens={faq.barbearia} />
 </Base>

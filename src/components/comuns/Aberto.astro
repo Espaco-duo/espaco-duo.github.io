@@ -1,0 +1,9 @@
+---
+// Mostra se o ambiente está atendendo agora, no horário de Brasília.
+import { profissionais } from '../../data/negocio.js';
+const { quem } = Astro.props;
+---
+<p class="aberto" data-semana={JSON.stringify(profissionais[quem].semana)}>Terça a sábado, 9h às 18h</p>
+<script>
+  import '../../scripts/aberto.js';
+</script>

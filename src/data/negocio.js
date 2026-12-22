@@ -23,6 +23,8 @@ export const profissionais = {
     nomeAmbiente: 'Barbearia Luiz Ricardo',
     nome: 'Luiz Ricardo',
     schema: 'Tu-Sa 09:00-18:00', // formato do Google
+    // hora de abrir e fechar por dia da semana (0 = domingo)
+    semana: { 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 18] },
     whatsapp: '5511987485255', // só números com DDI e DDD
     instagram: 'lc_barber7',
     mensagem: 'Olá! Quero agendar um horário na barbearia.\nServiço: \nDia e horário desejados: ',
@@ -34,6 +36,7 @@ export const profissionais = {
     nomeAmbiente: 'Salão Bia Star',
     nome: 'Bia',
     schema: 'Tu,We,Fr,Sa 09:00-18:00',
+    semana: { 2: [9, 18], 3: [9, 18], 4: [17, 18], 5: [9, 18], 6: [9, 18] },
     whatsapp: '[whatsapp da mãe]',
     instagram: 'salaodebelezabiastar_',
     mensagem: 'Olá! Quero agendar um horário no salão.\nServiço: \nDia e horário desejados: \nAlergias: \nHistórico capilar (coloração, alisamento, outras químicas): ',
@@ -43,7 +46,6 @@ export const profissionais = {
 
 export const combo = {
   titulo: 'Combo Família',
-  texto: 'Enquanto um faz a barba, o outro cuida dos cabelos. Atendimento no mesmo horário, no mesmo endereço.',
   condicao: '[condição ou desconto do combo]',
 };
 
@@ -60,6 +62,7 @@ export const enderecoTexto = () => {
   return `${e.rua}, ${e.bairro}, ${e.cidade} - ${e.uf}, ${e.cep}`;
 };
 
+// Enquanto não houver WhatsApp, o contato do ambiente é o Instagram.
 export const temWhatsApp = (chave) => preenchido(profissionais[chave].whatsapp);
 export const linkInstagram = (chave) =>
   preenchido(profissionais[chave].instagram) ? `https://www.instagram.com/${profissionais[chave].instagram}/` : null;

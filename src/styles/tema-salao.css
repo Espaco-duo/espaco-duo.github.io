@@ -5,13 +5,9 @@
   --raio: 28px; --sombra: 0 8px 28px rgb(184 69 111 / .09);
   --fonte-titulo: "Playfair Display Variable", Georgia, serif;
 }
-[data-theme="salao"] .chamada { background: radial-gradient(circle at 85% 15%, #fde2ea, transparent 50%), radial-gradient(circle at 10% 90%, #fdeaf0, transparent 45%), #fffafb; }
 [data-theme="salao"] h1,
 [data-theme="salao"] h2 { color: var(--acento-texto); font-weight: 600; }
 [data-theme="salao"] h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); }
 [data-theme="salao"] h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
 [data-theme="salao"] h3 { font-size: 1.15rem; font-weight: 600; }
-/* detalhe delicado sob os títulos das seções */
-[data-theme="salao"] main .secao h2::after { content: "❀"; display: block; font-size: 1rem; line-height: 1.4; color: #d9849f; }
-[data-theme="salao"] .chamada-foto, [data-theme="salao"] .moldura { border-radius: 200px 200px var(--raio) var(--raio); }
 [data-theme="salao"] .cartao { border-color: #f9e6ec; }

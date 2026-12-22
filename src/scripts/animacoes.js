@@ -12,7 +12,7 @@ if (!reduzir && 'IntersectionObserver' in window) {
     }
   }, { threshold: 0.1 });
 
-  for (const el of document.querySelectorAll('main .secao h2, main .cartao, main .galeria li, main details, main .comparador')) {
+  for (const el of document.querySelectorAll('main .secao h2, main .cartao, main .faixa li, main details')) {
     // só esconde o que ainda está abaixo da tela
     if (el.getBoundingClientRect().top > innerHeight) {
       // cartões vizinhos entram em sequência

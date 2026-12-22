@@ -1,0 +1,47 @@
+---
+// Desenho de costas: o degradê sobe ou desce conforme a escolha.
+import BotaoWhatsApp from '../comuns/BotaoWhatsApp.astro';
+import { degrades } from '../../data/guia-barbearia.js';
+const cabelo = 'M50 170C34 128 40 62 74 40 92 18 148 18 166 40c34 22 40 88 24 130-6 26-14 42-22 54H72c-8-12-16-28-22-54Z';
+---
+<section class="degrade" id="estilos" aria-labelledby="t-degrade">
+  <div class="container degrade-grade">
+    <svg viewBox="0 0 240 300" role="img" aria-label="Desenho de uma cabeça de costas mostrando a altura do degradê">
+      <defs>
+        <linearGradient id="passagem" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" /><stop offset=".74" stop-color="#fff" /><stop offset=".84" stop-color="#777" /><stop offset=".94" stop-color="#000" />
+        </linearGradient>
+        <mask id="altura" maskUnits="userSpaceOnUse" x="0" y="-100" width="240" height="420"><rect class="corte-altura" x="0" y="-60" width="240" height="290" fill="url(#passagem)" /></mask>
+      </defs>
+      <path class="capa" d="M8 300c4-34 34-48 78-56h68c44 8 74 22 78 56Z" />
+      <path class="pele" d="M84 190h72v52c0 22-72 22-72 0Z" />
+      <path class="pele" d="M46 128c-14-8-20 4-16 22 3 16 10 26 22 22ZM194 128c14-8 20 4 16 22-3 16-10 26-22 22Z" />
+      <path class="pele" d="M120 34c52 0 76 38 74 90-2 60-30 104-74 104S48 184 46 124c-2-52 22-90 74-90Z" />
+      <path class="cabelo" d={cabelo} mask="url(#altura)" />
+      <path class="maquina-linha" d="M28 214H212" />
+    </svg>
+    <div>
+      <h2 id="t-degrade">Até onde sobe o seu degradê?</h2>
+      <div class="opcoes" role="group" aria-label="Altura do degradê">
+        {degrades.map((d, n) => <button type="button" aria-pressed={n === 1 ? 'true' : 'false'} data-altura={d.altura} data-texto={d.texto}>{d.nome}</button>)}
+      </div>
+      <p class="degrade-texto" aria-live="polite">{degrades[1].texto}</p>
+      <p class="preco">Qualquer altura, R$ 35</p>
+      <BotaoWhatsApp quem="barbearia" mensagem={'Olá! Quero agendar um degradê.\nAltura (baixo, médio ou alto): \nDia e horário desejados: '}>Agendar degradê</BotaoWhatsApp>
+    </div>
+  </div>
+</section>
+<script>
+  const secao = document.querySelector('.degrade');
+  const link = secao.querySelector('a.botao');
+  const modelo = decodeURIComponent(link.href);
+  const escolher = (b) => {
+    for (const o of secao.querySelectorAll('[data-altura]')) o.setAttribute('aria-pressed', String(o === b));
+    secao.style.setProperty('--sobe', `${-b.dataset.altura}px`);
+    secao.querySelector('.degrade-texto').textContent = b.dataset.texto;
+    // a altura escolhida já vai escrita na mensagem
+    link.href = encodeURI(modelo.replace(/Altura \(.*?\): /, `Altura: ${b.textContent.toLowerCase()}`));
+  };
+  secao.addEventListener('click', (e) => { const b = e.target.closest('[data-altura]'); if (b) escolher(b); });
+  escolher(secao.querySelector('[aria-pressed="true"]'));
+</script>

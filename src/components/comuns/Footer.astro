@@ -17,8 +17,8 @@ import { negocio, enderecoTexto, preenchido, temWhatsApp, linkWhatsApp, linkInst
       {Object.entries(profissionais).map(([chave, p]) => (
         <p>
           <strong>{p.aba}: </strong>
-          {temWhatsApp(chave) ? <a href={linkWhatsApp(chave)} target="_blank" rel="noopener">{telefoneFormatado(chave)}</a> : 'em breve'}
-          {linkInstagram(chave) && <> · <a href={linkInstagram(chave)} target="_blank" rel="noopener">@{p.instagram}</a></>}
+          {temWhatsApp(chave) ? <a href={linkWhatsApp(chave)} target="_blank" rel="noopener">{telefoneFormatado(chave)}</a> : null}
+          {linkInstagram(chave) && <>{temWhatsApp(chave) && ' · '}<a href={linkInstagram(chave)} target="_blank" rel="noopener">@{p.instagram}</a></>}
         </p>
       ))}
       <button type="button" class="botao contorno compartilhar" id="compartilhar">Compartilhar o site</button>

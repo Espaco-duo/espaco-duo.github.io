@@ -1,10 +1,10 @@
 ---
-import { profissionais, temWhatsApp } from '../../data/negocio.js';
+import { profissionais, temWhatsApp, linkInstagram } from '../../data/negocio.js';
 const config = Object.fromEntries(
-  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '' }]),
+  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave) }]),
 );
 ---
-<button type="button" class="abrir-carrinho" id="abrir-carrinho" aria-haspopup="dialog">
+<button type="button" class="abrir-carrinho" id="abrir-carrinho" hidden aria-haspopup="dialog">
   Meu pedido <span id="contador" aria-live="polite">0</span>
 </button>
 <dialog id="carrinho" aria-labelledby="t-carrinho" data-config={JSON.stringify(config)}>
@@ -28,7 +28,7 @@ const config = Object.fromEntries(
         </div>
         <label>Dia e horário desejados<input name="quando" placeholder="Ex.: sábado de manhã" /></label>
         {quem === 'salao' && <label>Alergias e histórico capilar<textarea name="saude" rows="2" placeholder="Coloração, alisamento, alergias..."></textarea></label>}
-        <button type="submit" class="botao">{c.numero ? `Enviar para ${c.aba} no WhatsApp` : `Copiar pedido (${c.aba})`}</button>
+        <button type="submit" class="botao">{c.numero ? `Enviar para ${c.aba} no WhatsApp` : 'Copiar pedido e abrir o Instagram'}</button>
       </form>
     </section>
   ))}

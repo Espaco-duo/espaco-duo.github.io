@@ -1,0 +1,56 @@
+---
+// Abertura do salão: escolher um tom troca a foto e pinta os fios desenhados.
+import BotaoWhatsApp from '../comuns/BotaoWhatsApp.astro';
+import Aberto from '../comuns/Aberto.astro';
+import { tons } from '../../data/salao.js';
+const fios = Array.from({ length: 16 }, (_, i) => {
+  const y = i * 15;
+  return `M1500 ${-60 + y * 0.6}C1200 ${60 + y} 1180 ${560 - y * 0.5} 860 ${640 + y * 0.5}S360 ${640 + y * 0.6} -60 ${700 + y * 0.8}`;
+});
+---
+<section class="abertura-salao" style={`--tom:${tons[0].cor}`}>
+  <svg class="fios" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {fios.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+  </svg>
+  <div class="container abertura-grade">
+    <div class="abertura-texto">
+      <h1>Cuidado com os seus fios, no seu tempo</h1>
+      <p>Corte, cor, tratamentos e penteados com Bia, do Salão Bia Star.</p>
+      <Aberto quem="salao" />
+      <div class="tons" role="group" aria-label="Escolha um tom">
+        {tons.map((t, n) => (
+          <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} aria-label={t.nome} data-tom={n} data-cor={t.cor} data-legenda={`${t.nome} · ${t.servico}, ${t.preco}`} style={`--cor:${t.cor}`}></button>
+        ))}
+        <span class="tom-legenda" aria-live="polite">{tons[0].nome} · {tons[0].servico}, {tons[0].preco}</span>
+      </div>
+      <div class="acoes">
+        <BotaoWhatsApp quem="salao">Agendar com a Bia</BotaoWhatsApp>
+        <a class="botao contorno" href="#precos">Ver preços</a>
+      </div>
+    </div>
+    <div class="arco">
+      {tons.map((t, n) => <img class={n === 0 ? 'atual' : undefined} src={t.foto} alt={t.alt} aria-hidden={n === 0 ? undefined : 'true'} width="800" height="1200" />)}
+    </div>
+  </div>
+</section>
+<script>
+  const secao = document.querySelector('.abertura-salao');
+  const fotos = [...secao.querySelectorAll('.arco img')];
+  secao.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tom]');
+    if (!b) return;
+    for (const o of secao.querySelectorAll('[data-tom]')) o.setAttribute('aria-pressed', String(o === b));
+    fotos.forEach((f, n) => {
+      const atual = n === Number(b.dataset.tom);
+      f.classList.toggle('atual', atual);
+      if (atual) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true');
+    });
+    secao.style.setProperty('--tom', b.dataset.cor);
+    secao.querySelector('.tom-legenda').textContent = b.dataset.legenda;
+    // brilho passa pelo cabelo a cada troca
+    const arco = secao.querySelector('.arco');
+    arco.classList.remove('reluz');
+    void arco.offsetWidth;
+    arco.classList.add('reluz');
+  });
+</script>

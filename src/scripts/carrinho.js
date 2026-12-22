@@ -94,12 +94,12 @@ for (const quem of Object.keys(config)) {
   bloco(quem).querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const botao = e.submitter ?? e.target.querySelector('[type="submit"]');
-    const { numero, aba } = config[quem];
+    const { numero, aba, instagram } = config[quem];
     if (numero) {
       window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem(quem))}`, '_blank', 'noopener');
       botao.textContent = `WhatsApp aberto ✓ (${aba}) · abrir de novo`;
     } else {
-      try { await navigator.clipboard.writeText(mensagem(quem)); botao.textContent = 'Copiado! WhatsApp do salão em breve'; }
+      try { await navigator.clipboard.writeText(mensagem(quem)); botao.textContent = 'Copiado! Cole na conversa do Instagram'; window.open(instagram, '_blank', 'noopener'); }
       catch { botao.textContent = 'Não foi possível copiar'; }
     }
   });
@@ -107,7 +107,9 @@ for (const quem of Object.keys(config)) {
 
 function atualizar() {
   salvar();
-  document.getElementById('contador').textContent = itens.reduce((s, i) => s + i.qtd, 0);
+  const total = itens.reduce((s, i) => s + i.qtd, 0);
+  document.getElementById('contador').textContent = total;
+  document.getElementById('abrir-carrinho').hidden = total === 0;
   for (const b of document.querySelectorAll('[data-adicionar]')) {
     const dentro = Boolean(achar(b.dataset.quem, b.dataset.nome));
     b.setAttribute('aria-pressed', String(dentro));
