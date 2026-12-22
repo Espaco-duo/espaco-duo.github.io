@@ -1,30 +1,25 @@
 ---
-// Lista de preços em um painel só, com pontilhado até o valor.
+// Serviços com foto ilustrativa e preço.
 import { negocio } from '../../data/negocio.js';
 const { quem, grupos } = Astro.props;
 ---
 <section class="secao container" id="precos" aria-labelledby="t-precos">
   <div class="lista-precos">
-    <h2 id="t-precos">Lista de preços</h2>
-    <p class="suave">Toque em + para montar o seu pedido.</p>
-    <div class="lista-colunas">
-      {grupos.map((g) => (
-        <div class="grupo">
-          <h3>{g.categoria}</h3>
-          <ul>
-            {g.itens.map(([nome, desc, preco]) => (
-              <li class="linha-servico">
-                <div>
-                  <p class="linha-valor"><strong>{nome}</strong><i aria-hidden="true"></i><span class="preco">{preco}</span></p>
-                  <small>{desc}</small>
-                </div>
-                <button type="button" class="somar" data-adicionar data-quem={quem} data-nome={nome} data-preco={preco} aria-pressed="false" aria-label={`Adicionar ${nome}`}>+</button>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <h2 id="t-precos">Serviços e preços</h2>
+    <p class="suave">Toque em + para montar o seu pedido. Fotos ilustrativas.</p>
+    <ul class="lista-servicos">
+      {grupos.flatMap((g) => g.itens).map(([nome, desc, preco, imagem]) => (
+        <li class="linha-servico">
+          <div class="servico-foto">
+            <img src={`/imagens/ilustra/${imagem}.webp`} alt="" loading="lazy" width="720" height="816" />
+            <button type="button" class="somar" data-adicionar data-quem={quem} data-nome={nome} data-preco={preco} aria-pressed="false" aria-label={`Adicionar ${nome}`}>+</button>
+          </div>
+          <h3>{nome}</h3>
+          <small>{desc}</small>
+          <p class="preco">{preco}</p>
+        </li>
       ))}
-    </div>
+    </ul>
     <p class="lista-pe">{negocio.horarios[0].texto}. Valores base, confirmados no agendamento.</p>
   </div>
 </section>

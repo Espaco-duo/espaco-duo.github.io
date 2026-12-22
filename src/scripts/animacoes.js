@@ -41,7 +41,7 @@ document.addEventListener('click', (e) => {
   if (foto) {
     const origem = foto.querySelector('img');
     const destino = visor.querySelector('img');
-    destino.src = origem.src;
+    destino.src = foto.dataset.ampliar || origem.src;
     destino.alt = origem.alt;
     visor.showModal();
   } else if (e.target === visor || e.target.closest('[data-fechar]')) {

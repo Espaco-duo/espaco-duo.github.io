@@ -190,7 +190,7 @@ if (secoes.length) {
   let tons = [];
 
   function mecha(de, ate, tempo) {
-    const tom = secaoSalao.style.getPropertyValue('--tom').trim();
+    const tom = secaoSalao?.style.getPropertyValue('--tom').trim() || '#9c3328';
     if (tom !== tomAtual) { tomAtual = tom; tons = [-0.35, 0, 0.18, -0.15, 0.4, 0.08].map((t) => misturar(tom, t)); }
     const fios = largura < 700 ? 16 : 34;
     ctx.lineCap = 'round';

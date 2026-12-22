@@ -27,7 +27,7 @@ const fios = Array.from({ length: 16 }, (_, i) => {
       </div>
     </div>
     <div class="arco">
-      {tons.map((t, n) => <img class={n === 0 ? 'atual' : undefined} src={t.foto} alt={t.alt} aria-hidden={n === 0 ? undefined : 'true'} width="800" height="1200" />)}
+      {tons.map((t, n) => <img class={n === 0 ? 'atual' : undefined} src={t.foto} srcset={`${t.foto.replace('.jpg', '-600.jpg')} 600w, ${t.foto} 1200w`} sizes="(max-width: 700px) 74vw, 28vw" loading={n === 0 ? undefined : 'lazy'} alt={t.alt} aria-hidden={n === 0 ? undefined : 'true'} width="1200" height="1800" />)}
     </div>
   </div>
 </section>

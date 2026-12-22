@@ -5,8 +5,9 @@ const Lista = numerado ? 'ol' : 'ul';
 <section class="secao container" id={id} aria-labelledby={`t-${id}`}>
   <h2 id={`t-${id}`}>{titulo}</h2>
   <Lista class:list={['grade', { passos: numerado }]}>
-    {itens.map(([nome, texto]) => (
-      <li class="cartao">
+    {itens.map(([nome, texto, imagem]) => (
+      <li class:list={['cartao', { 'com-foto': imagem }]}>
+        {imagem && <img src={`/imagens/ilustra/${imagem}.webp`} alt="" loading="lazy" width="720" height="816" />}
         <h3>{nome}</h3>
         <p class="suave">{texto}</p>
       </li>

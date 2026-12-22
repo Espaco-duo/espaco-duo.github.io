@@ -17,12 +17,12 @@ import { faq } from '../data/faq.js';
 import { negocio, profissionais, preenchido } from '../data/negocio.js';
 
 const p = profissionais.salao;
-const secoes = [['tons', 'Tons'], ['galeria', 'Trabalhos'], ['precos', 'Preços'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
-const foto = (nome) => `/imagens/salao/${nome}.jpg`;
+const secoes = [['tons', 'Tons'], ['galeria', 'Catálogo'], ['precos', 'Serviços'], ['cronograma', 'Cronograma'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
+const foto = (nome) => `/imagens/ilustra/${nome}.webp`;
 const destaques = [
-  { servico: 'Coloração', foto: foto('ruivo'), alt: 'Cabelo ruivo liso e brilhante' },
-  { servico: 'Luzes', foto: foto('loiro-longo'), alt: 'Cabelo loiro longo em camadas' },
-  { servico: 'Escova e prancha', foto: foto('ondas'), alt: 'Cabelo escuro longo com pontas onduladas' },
+  { servico: 'Coloração', foto: foto('destaque-cor'), alt: 'Cabelo ruivo preso em um penteado' },
+  { servico: 'Luzes', foto: foto('destaque-luzes'), alt: 'Cabelos loiros ondulados com luzes' },
+  { servico: 'Escova e prancha', foto: foto('destaque-escova'), alt: 'Cabelo loiro sendo modelado' },
 ];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
@@ -46,7 +46,7 @@ const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
   <Tons />
   <Trabalhos quem="salao" titulo="Resultados da Bia" itens={galeria} chamada="Quero assim" />
   <TabelaServicos quem="salao" grupos={tabela} />
-  <Passos quem="salao" foto={foto('castanho')} alt="Cabelo castanho liso com brilho" />
+  <Passos quem="salao" foto="/imagens/ilustra/passos-salao.webp" alt="Cabeleireira sorrindo com a cliente na cadeira" />
   <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
   <section class="cachos" aria-labelledby="t-produtos">
     <img src="/imagens/salao/produtos-cachos.jpg" alt="Linha de produtos Mestre dos Cachos no balcão do salão" loading="lazy" width="1400" height="800" />
