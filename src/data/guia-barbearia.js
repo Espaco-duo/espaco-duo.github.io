@@ -1,21 +1,22 @@
 // Valores informados pelo cliente. "sob consulta" = ainda sem preço informado.
+// O último valor de cada item é a foto ilustrativa em /imagens/ilustra.
 export const tabela = [
   { categoria: 'Cortes', itens: [
-    ['Corte', 'Social, degradê, tesoura ou outro estilo: mesmo valor.', 'R$ 35'],
-    ['Corte infantil', 'Atendemos crianças.', 'R$ 35'],
+    ['Corte', 'Social, degradê, tesoura ou outro estilo: mesmo valor.', 'R$ 35', 'corte'],
+    ['Corte infantil', 'Atendemos crianças.', 'R$ 35', 'corte-infantil'],
   ] },
   { categoria: 'Barba e sobrancelha', itens: [
-    ['Cavanhaque', 'Desenho e acabamento.', 'R$ 10'],
-    ['Sobrancelha', 'Limpeza e alinhamento.', 'R$ 10'],
-    ['Barba completa', 'Desenho com navalha.', 'sob consulta'],
+    ['Cavanhaque', 'Desenho e acabamento.', 'R$ 10', 'cavanhaque'],
+    ['Sobrancelha', 'Limpeza e alinhamento.', 'R$ 10', 'sobrancelha'],
+    ['Barba completa', 'Desenho com navalha.', 'sob consulta', 'barba'],
   ] },
   { categoria: 'Combos', itens: [
-    ['Corte + sobrancelha', 'Os dois no mesmo horário.', 'R$ 40'],
-    ['Corte + cavanhaque', 'Os dois no mesmo horário.', 'R$ 40'],
+    ['Corte + sobrancelha', 'Os dois no mesmo horário.', 'R$ 40', 'corte-sobrancelha'],
+    ['Corte + cavanhaque', 'Os dois no mesmo horário.', 'R$ 40', 'corte-cavanhaque'],
   ] },
   { categoria: 'Cor', itens: [
-    ['Luzes e platinado', 'Valor combinado conforme o cabelo.', 'sob consulta'],
-    ['Pigmentação', 'Cabelo ou barba.', 'sob consulta'],
+    ['Luzes e platinado', 'Valor combinado conforme o cabelo.', 'sob consulta', 'platinado'],
+    ['Pigmentação', 'Cabelo ou barba.', 'sob consulta', 'pigmentacao'],
   ] },
 ];
 
@@ -29,9 +30,9 @@ export const degrades = [
 export const estilos = {
   titulo: 'Outros estilos',
   itens: [
-    ['Social', 'Clássico, penteado de lado.'],
-    ['Americano', 'Laterais baixas e topo com volume.'],
-    ['Barba desenhada', 'Contorno marcado que valoriza o queixo.'],
+    ['Social', 'Clássico, penteado de lado.', 'social'],
+    ['Americano', 'Laterais baixas e topo com volume.', 'americano'],
+    ['Barba desenhada', 'Contorno marcado que valoriza o queixo.', 'barba-desenhada'],
   ],
 };
 

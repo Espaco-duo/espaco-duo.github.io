@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Catalogo from '../../components/comuns/Catalogo.astro';
+import { galeria } from '../../data/barbearia.js';
+import { negocio } from '../../data/negocio.js';
+---
+<Base tema="barbearia" titulo={`Catálogo da barbearia | ${negocio.nome}`} descricao="Cortes feitos na cadeira do Luiz Ricardo. Escolha um e peça igual.">
+  <Catalogo quem="barbearia" titulo="Catálogo da barbearia" texto="Cortes feitos na cadeira do Luiz Ricardo. Escolha um e peça igual." itens={galeria} chamada="Quero esse corte" />
+</Base>

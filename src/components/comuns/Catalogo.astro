@@ -1,0 +1,27 @@
+---
+// Catálogo com as fotos reais de um ambiente.
+import FotoReal from './FotoReal.astro';
+const { quem, titulo, texto, itens, chamada } = Astro.props;
+const categorias = ['Todos', ...new Set(itens.map((i) => i.categoria))];
+---
+<section class="container catalogo-topo">
+  <a href={`/${quem}`}>← Voltar para {quem === 'salao' ? 'o salão' : 'a barbearia'}</a>
+  <h1>{titulo}</h1>
+  <p>{texto}</p>
+</section>
+<section class="secao container catalogo" data-galeria aria-label="Fotos do catálogo">
+  <div class="filtros" role="group" aria-label="Filtrar fotos" hidden>
+    {categorias.map((c, n) => <button type="button" class="botao contorno" data-filtro={c} aria-pressed={n === 0 ? 'true' : 'false'}>{c}</button>)}
+  </div>
+  <ul>
+    {itens.map((i) => (
+      <li data-categoria={i.categoria}>
+        <div><FotoReal quem={quem} foto={i} chamada={chamada} tamanhos="(max-width: 700px) 92vw, 30vw" /></div>
+        <p>{i.alt}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  import '../../scripts/galeria.js';
+</script>

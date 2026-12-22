@@ -1,0 +1,9 @@
+---
+// Foto feita no Espaço Duo: amplia ao toque e leva ao pedido daquele resultado.
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+const { quem, foto, chamada, tamanhos } = Astro.props;
+---
+<button type="button" data-ampliar={foto.src} aria-label={`Ampliar foto: ${foto.alt}`}>
+  <img src={foto.src} srcset={`${foto.src.replace('.jpg', '-600.jpg')} 600w, ${foto.src} 1200w`} sizes={tamanhos} alt={foto.alt} loading="lazy" width="1200" height="1800" />
+</button>
+<BotaoWhatsApp quem={quem} classe="quero" mensagem={`Olá! Vi no site e quero um resultado como este: ${foto.alt}.\nDia e horário desejados: `}>{chamada}</BotaoWhatsApp>

@@ -3,20 +3,20 @@
 :root { --folga: 1rem; --marinho: #0b1331; --vinho: #7a1f45; --azul: #5b8cff; }
 
 .aberto { display: flex; align-items: center; gap: .55rem; margin: 0 0 1rem; font-weight: 700; }
-.aberto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .45; }
+.aberto::before { content: ""; width: .62rem; height: .62rem; border-radius: 50%; background: currentColor; opacity: .45; }
 .aberto.sim::before { background: #2fbf71; opacity: 1; }
 
 /* ---------- Início: tela dividida ---------- */
-.duo { position: relative; height: 100svh; min-height: 520px; max-height: 1000px; overflow: hidden; background: var(--marinho); --x: 50%; --v: 5%; }
+.duo { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--marinho); --x: 50%; --v: 5%; }
 .lado { position: absolute; inset: 0; color: #fff; text-decoration: none; }
 .lado-barbearia { background: var(--marinho); clip-path: polygon(0 0, calc(var(--x) + var(--v)) 0, calc(var(--x) - var(--v)) 100%, 0 100%); }
 .lado-salao { background: var(--vinho); clip-path: polygon(calc(var(--x) + var(--v) + 5px) 0, 100% 0, 100% 100%, calc(var(--x) - var(--v) + 5px) 100%); }
-.lado img { position: absolute; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.lado img { position: absolute; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 32% 60%; }
 .lado-barbearia img { left: 0; }
-.lado-salao img { right: 0; object-position: 50% 20%; }
-.lado::after { content: ""; position: absolute; inset: 30% 0 0; }
-.lado-barbearia::after { background: linear-gradient(to top, var(--marinho) 12%, rgb(11 19 49 / .8) 45%, transparent); }
-.lado-salao::after { background: linear-gradient(to top, var(--vinho) 12%, rgb(122 31 69 / .8) 45%, transparent); }
+.lado-salao img { right: 0; object-position: 58% 60%; }
+.lado::after { content: ""; position: absolute; inset: 38% 0 0; }
+.lado-barbearia::after { background: linear-gradient(to top, rgb(11 19 49 / .95) 10%, rgb(11 19 49 / .72) 45%, transparent); }
+.lado-salao::after { background: linear-gradient(to top, rgb(122 31 69 / .95) 10%, rgb(122 31 69 / .66) 45%, transparent); }
 .lado-texto { position: absolute; z-index: 1; bottom: 5.5rem; display: grid; gap: .5rem; justify-items: start; }
 .lado-barbearia .lado-texto { left: max(1.25rem, 6vw); }
 .lado-salao .lado-texto { right: max(1.25rem, 6vw); text-align: right; justify-items: end; }
@@ -40,8 +40,8 @@
 @media (max-width: 700px) {
   .lado-barbearia { clip-path: polygon(0 0, 100% 0, 100% 46%, 0 54%); }
   .lado-salao { clip-path: polygon(0 calc(54% + 4px), 100% calc(46% + 4px), 100% 100%, 0 100%); }
-  .lado img { width: 100%; height: 56%; }
-  .lado-salao img { top: auto; bottom: 0; object-position: 50% 12%; }
+  .lado img { width: 100%; height: 56%; object-position: 30% 60%; }
+  .lado-salao img { top: auto; bottom: 0; object-position: 58% 60%; }
   .lado-barbearia::after { inset: 0; background: linear-gradient(to right, rgb(11 19 49 / .92), rgb(11 19 49 / .5) 50%, transparent 85%); }
   .lado-salao::after { inset: 0; background: linear-gradient(to left, rgb(122 31 69 / .94), rgb(122 31 69 / .5) 50%, transparent 85%); }
   .lado-texto { max-width: 74%; gap: .3rem; line-height: 1.35; }
@@ -58,7 +58,7 @@
 .tons-grade { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
 .tons-salao h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 1rem; }
 .tons-salao .contorno { background: #fffafb; }
-.arco { position: relative; justify-self: center; width: min(100%, 430px); aspect-ratio: 3 / 4.1; overflow: hidden; border-radius: 999px 999px 28px 28px; box-shadow: 0 24px 60px rgb(122 31 69 / .28); }
+.arco { position: relative; justify-self: center; width: min(100%, 27rem); aspect-ratio: 3 / 4.1; overflow: hidden; border-radius: 999px 999px 28px 28px; box-shadow: 0 24px 60px rgb(122 31 69 / .28); }
 .arco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .7s ease; }
 .arco img.atual { opacity: 1; }
 .arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .55) 50%, transparent 62%); mix-blend-mode: soft-light; translate: -110% 0; }
@@ -77,15 +77,13 @@
 .trabalhos { padding-block: clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; }
 .trabalhos-topo { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
 .trabalhos-topo h2 { margin: 0; }
-.setas { display: flex; gap: .5rem; }
-.setas button { width: 48px; height: 48px; border: 1px solid var(--acento); border-radius: 50%; background: transparent; color: var(--texto); font-size: 1.2rem; cursor: pointer; }
-.setas button:disabled { opacity: .35; cursor: default; }
-.faixa { display: flex; gap: 1rem; margin: 0; padding: 0 max(var(--folga), (100vw - 1100px) / 2) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--folga), (100vw - 1100px) / 2); scrollbar-width: none; }
-.faixa li { position: relative; flex: 0 0 clamp(250px, 27vw, 350px); scroll-snap-align: start; }
+.trabalhos-topo .botao { flex: none; }
+.faixa { display: flex; gap: 1rem; margin: 0; padding: 0 max(var(--folga), (100vw - 68.75rem) / 2) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--folga), (100vw - 68.75rem) / 2); scrollbar-width: none; }
+.faixa li { position: relative; flex: 1 0 0; scroll-snap-align: start; }
 .faixa [data-ampliar] { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--raio); overflow: hidden; background: none; cursor: zoom-in; }
 .faixa img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; }
 .faixa .quero { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; white-space: nowrap; }
-@media (max-width: 700px) { .setas { display: none; } .faixa li { flex-basis: 74vw; scroll-snap-align: center; } }
+@media (max-width: 700px) { .faixa li { flex: 0 0 74vw; scroll-snap-align: center; } }
 
 /* ---------- Barbearia: plano e degradê ---------- */
 /* o plano como um cartão de cliente que vai sendo carimbado */
@@ -115,7 +113,7 @@
 @media (min-width: 800px) { .degrade-grade { grid-template-columns: 1fr 1.1fr; } }
 
 /* ---------- Salão: produtos ---------- */
-.cachos { position: relative; width: min(1100px, 100% - 2 * var(--folga)); margin: clamp(1.5rem, 4vw, 3rem) auto; overflow: hidden; border-radius: var(--raio); }
+.cachos { position: relative; width: min(68.75rem, 100% - 2 * var(--folga)); margin: clamp(1.5rem, 4vw, 3rem) auto; overflow: hidden; border-radius: var(--raio); }
 .cachos img { width: 100%; height: clamp(260px, 42vw, 480px); object-fit: cover; object-position: 50% 65%; }
 .cachos h2 { position: absolute; left: 0; bottom: 0; margin: 0; padding: .9rem 1.8rem .5rem 0; border-radius: 0 28px 0 0; background: var(--fundo); }
 
@@ -133,7 +131,7 @@
 @media (min-width: 900px) { [data-theme="barbearia"], [data-theme="salao"] { --folga: 4.5rem; } }
 main > .secao, main > .degrade, main > .trabalhos { padding-block: clamp(2.2rem, 4.5vw, 3.6rem); }
 /* nítido nas laterais e bem apagado onde há texto */
-#caminho { --meio: rgb(0 0 0 / .22); --lado: max(var(--folga), (100vw - 1100px) / 2); position: absolute; left: 0; top: 0; z-index: -1; width: 100%; pointer-events: none; mask-image: linear-gradient(90deg, #000 calc(var(--lado) * .55), var(--meio) calc(var(--lado) + 1.5rem), var(--meio) calc(100% - var(--lado) - 1.5rem), #000 calc(100% - var(--lado) * .55)); }
+#caminho { --meio: rgb(0 0 0 / .22); --lado: max(var(--folga), (100vw - 68.75rem) / 2); position: absolute; left: 0; top: 0; z-index: -1; width: 100%; pointer-events: none; mask-image: linear-gradient(90deg, #000 calc(var(--lado) * .55), var(--meio) calc(var(--lado) + 1.5rem), var(--meio) calc(100% - var(--lado) - 1.5rem), #000 calc(100% - var(--lado) * .55)); }
 [data-theme="salao"] #caminho { --meio: rgb(0 0 0 / .36); }
 /* a tesoura é fina e já controla a própria transparência */
 [data-theme="barbearia"] #caminho { mask-image: none; }
@@ -161,7 +159,7 @@ main .cartao, main details { background: color-mix(in srgb, var(--superficie) 80
   .fios path { stroke-dasharray: 1; animation: desenhar 2.2s cubic-bezier(.4,0,.2,1) calc(var(--i) * 50ms) both, balancar 7s ease-in-out calc(var(--i) * -160ms) infinite alternate; }
   .arco::after { animation: reluzir 2s ease 1.2s both; }
   .arco.reluz::after { animation: reluzir-troca 1.3s ease both; }
-  .tons button, .setas button { transition: scale .2s ease; }
+  .tons button { transition: scale .2s ease; }
   .tons button:hover { scale: 1.12; }
 
   .faixa img { transition: scale .6s cubic-bezier(.2,.8,.2,1); }

@@ -18,12 +18,12 @@ import { faq } from '../data/faq.js';
 import { negocio, profissionais, preenchido } from '../data/negocio.js';
 
 const p = profissionais.barbearia;
-const secoes = [['galeria', 'Trabalhos'], ['precos', 'Preços'], ['clube', 'Plano'], ['estilos', 'Degradê'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
-const foto = (nome) => `/imagens/barbearia/${nome}.jpg`;
+const secoes = [['galeria', 'Catálogo'], ['precos', 'Serviços'], ['clube', 'Plano'], ['estilos', 'Degradê'], ['duvidas', 'Dúvidas'], ['local', 'Local']];
+const foto = (nome) => `/imagens/ilustra/${nome}.webp`;
 const destaques = [
-  { servico: 'Corte + sobrancelha', foto: foto('degrade-cacheado'), alt: 'Degradê com cachos no topo' },
-  { servico: 'Corte', foto: foto('platinado-risco'), alt: 'Corte com degradê e risco feito na barbearia' },
-  { servico: 'Corte infantil', foto: foto('corte-infantil'), alt: 'Corte infantil com topo penteado' },
+  { servico: 'Corte + sobrancelha', foto: foto('corte-sobrancelha'), alt: 'Homem de frente com corte e sobrancelha feitos' },
+  { servico: 'Corte', foto: foto('corte'), alt: 'Perfil de homem com degradê marcado' },
+  { servico: 'Corte infantil', foto: foto('corte-infantil'), alt: 'Menino de frente com corte curto' },
 ];
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 ---
@@ -46,7 +46,7 @@ const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cid
   <Destaques quem="barbearia" itens={destaques} tabela={tabela} />
   <Trabalhos quem="barbearia" titulo="Feito na cadeira do Luiz" itens={galeria} chamada="Quero esse corte" />
   <TabelaServicos quem="barbearia" grupos={tabela} />
-  <Passos quem="barbearia" foto={foto('cacheado-degrade')} alt="Cabelo cacheado com degradê lateral" />
+  <Passos quem="barbearia" foto="/imagens/ilustra/passos-barbearia.webp" alt="Perfil de homem com corte e barba feitos" />
   <ClubeMensal />
   <Degrade />
   <Guia id="outros" titulo={estilos.titulo} itens={estilos.itens} />
