@@ -4,6 +4,6 @@ const { atual } = Astro.props;
 ---
 <nav class="abas" aria-label="Ambientes">
   {Object.entries(profissionais).map(([chave, p]) => (
-    <a href={p.rota} aria-current={atual === chave ? 'page' : undefined}>{p.aba}</a>
+    <a href={p.rota} aria-current={atual === chave ? 'page' : undefined} aria-label={`${p.tipo} ${p.aba}`}>{p.aba}</a>
   ))}
 </nav>

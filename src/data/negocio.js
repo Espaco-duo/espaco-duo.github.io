@@ -19,8 +19,9 @@ export const negocio = {
 export const profissionais = {
   barbearia: {
     rota: '/barbearia',
-    aba: 'Barbearia',
-    nomeAmbiente: 'Barbearia Luiz Ricardo',
+    aba: 'LC BARBER',
+    tipo: 'Barbearia',
+    nomeAmbiente: 'Barbearia LC BARBER',
     nome: 'Luiz Ricardo',
     schema: 'Tu-Sa 09:00-18:00', // formato do Google
     // hora de abrir e fechar por dia da semana (0 = domingo)
@@ -32,8 +33,9 @@ export const profissionais = {
   },
   salao: {
     rota: '/salao',
-    aba: 'Salão',
-    nomeAmbiente: 'Salão Bia Star',
+    aba: 'BIA STAR',
+    tipo: 'Salão',
+    nomeAmbiente: 'Salão BIA STAR',
     nome: 'Bia',
     schema: 'Tu,We,Fr,Sa 09:00-18:00',
     semana: { 2: [9, 18], 3: [9, 18], 4: [17, 18], 5: [9, 18], 6: [9, 18] },
