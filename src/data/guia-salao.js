@@ -1,23 +1,27 @@
 // Valores informados pelo cliente. "sob consulta" = ainda sem preço informado.
 // O último valor de cada item é a foto ilustrativa em /imagens/ilustra.
 export const tabela = [
+  { categoria: 'Corte e cor', itens: [
+    ['Corte feminino', 'Com orientação sobre o formato.', 'R$ 50', 'corte-feminino'],
+    ['Coloração', 'Raiz ou cabelo todo.', 'a partir de R$ 120', 'coloracao'],
+    ['Luzes', 'Fios iluminados.', 'R$ 480', 'luzes'],
+  ] },
+  { categoria: 'Liso e volume', itens: [
+    ['Progressiva', 'Conforme comprimento e volume.', 'a partir de R$ 320', 'alisamento'],
+    ['Botox capilar', 'Fios alinhados e com menos volume.', 'R$ 260', 'botox'],
+  ] },
   { categoria: 'Tratamentos', itens: [
-    ['Hidratação (cabelo curto)', 'Devolve água e maciez.', 'R$ 50', 'hidratacao-curto'],
-    ['Hidratação (cabelo médio)', 'Devolve água e maciez.', 'R$ 65', 'hidratacao-medio'],
-    ['Hidratação (cabelo longo)', 'Devolve água e maciez.', 'R$ 80', 'hidratacao-longo'],
+    ['Hidratação', 'Devolve água e maciez.', 'a partir de R$ 120', 'hidratacao-longo'],
+    ['Terapia capilar', 'Valor por sessão. Pacote a combinar.', 'a partir de R$ 300', 'terapia-capilar'],
     ['Nutrição e reconstrução', 'Conforme a necessidade dos fios.', 'sob consulta', 'nutricao'],
   ] },
-  { categoria: 'Cor e mechas', itens: [
-    ['Luzes', 'Fios iluminados.', 'R$ 130', 'luzes'],
-    ['Coloração', 'Raiz ou cabelo todo.', 'sob consulta', 'coloracao'],
-  ] },
-  { categoria: 'Corte e finalização', itens: [
-    ['Corte feminino', 'Com orientação sobre o formato.', 'sob consulta', 'corte-feminino'],
+  { categoria: 'Finalização', itens: [
     ['Escova e prancha', 'Lisa ou modelada.', 'sob consulta', 'escova'],
-    ['Alisamento', 'Conforme comprimento e volume.', 'sob consulta', 'alisamento'],
     ['Penteado', 'Festas e formaturas.', 'sob consulta', 'penteado'],
   ] },
 ];
+
+export const avisoPreco = 'Os valores podem variar conforme o tamanho, o volume e o estado do cabelo. O preço final é combinado antes de começar.';
 
 export const estilos = {
   titulo: 'Guia de mechas e tons',

@@ -90,6 +90,7 @@ main > .secao:first-child { padding-top: 8rem; }
 .lista-pe { text-align: center; }
 .lista-precos > h2 { margin-bottom: .3rem; }
 .lista-pe { margin: .8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--linha); font-weight: 600; }
+.aviso-preco { max-width: 40rem; margin: .9rem auto 0; padding: .7rem 1.1rem; border: 1px solid var(--linha); border-radius: 14px; text-align: center; text-wrap: balance; }
 
 /* ---------- Guias com foto ---------- */
 .com-foto { padding: .7rem .7rem 1.1rem; }

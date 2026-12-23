@@ -1,12 +1,13 @@
 ---
 // Serviços com foto ilustrativa e preço.
 import { negocio } from '../../data/negocio.js';
-const { quem, grupos } = Astro.props;
+const { quem, grupos, aviso } = Astro.props;
 ---
 <section class="secao container" id="precos" aria-labelledby="t-precos">
   <div class="lista-precos">
     <h2 id="t-precos">Serviços e preços</h2>
     <p class="suave">Toque em + para montar o seu pedido. Fotos ilustrativas.</p>
+    {aviso && <p class="aviso-preco">{aviso}</p>}
     <ul class="lista-servicos">
       {grupos.flatMap((g) => g.itens).map(([nome, desc, preco, imagem]) => (
         <li class="linha-servico">
