@@ -1,4 +1,5 @@
 ---
+import Preco from './Preco.astro';
 // Cartões que sobem sobre a abertura. O preço vem da tabela, para não repetir valores.
 const { quem, itens, tabela } = Astro.props;
 const servicos = tabela.flatMap((g) => g.itens);
@@ -14,7 +15,7 @@ const lista = itens.map((i) => {
       <h2>{i.nome}</h2>
       <p>{i.desc}</p>
       <div>
-        <strong>{i.preco}</strong>
+        <strong><Preco valor={i.preco} /></strong>
         <button type="button" class="somar" data-adicionar data-quem={quem} data-nome={i.nome} data-preco={i.preco} aria-pressed="false" aria-label={`Adicionar ${i.nome}`}>+</button>
       </div>
     </article>

@@ -1,0 +1,7 @@
+---
+// Mostra "a partir de" em letra pequena, acima do valor.
+const { valor } = Astro.props;
+const inicio = 'a partir de ';
+const partir = valor.startsWith(inicio);
+---
+{partir && <span class="partir">a partir de </span>}{partir ? valor.slice(inicio.length) : valor}

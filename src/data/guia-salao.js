@@ -2,13 +2,13 @@
 // O último valor de cada item é a foto ilustrativa em /imagens/ilustra.
 export const tabela = [
   { categoria: 'Corte e cor', itens: [
-    ['Corte feminino', 'Com orientação sobre o formato.', 'R$ 50', 'corte-feminino'],
+    ['Corte feminino', 'Com orientação sobre o formato.', 'a partir de R$ 50', 'corte-feminino'],
     ['Coloração', 'Raiz ou cabelo todo.', 'a partir de R$ 120', 'coloracao'],
-    ['Luzes', 'Fios iluminados.', 'R$ 480', 'luzes'],
+    ['Luzes', 'Fios iluminados.', 'a partir de R$ 480', 'luzes'],
   ] },
   { categoria: 'Liso e volume', itens: [
     ['Progressiva', 'Conforme comprimento e volume.', 'a partir de R$ 320', 'alisamento'],
-    ['Botox capilar', 'Fios alinhados e com menos volume.', 'R$ 260', 'botox'],
+    ['Botox capilar', 'Fios alinhados e com menos volume.', 'a partir de R$ 260', 'botox'],
   ] },
   { categoria: 'Tratamentos', itens: [
     ['Hidratação', 'Devolve água e maciez.', 'a partir de R$ 120', 'hidratacao-longo'],
@@ -17,7 +17,7 @@ export const tabela = [
   ] },
   { categoria: 'Finalização', itens: [
     ['Escova e prancha', 'Lisa ou modelada.', 'a partir de R$ 65', 'escova'],
-    ['Penteado', 'Festas e formaturas.', 'R$ 120', 'penteado'],
+    ['Penteado', 'Festas e formaturas.', 'a partir de R$ 120', 'penteado'],
   ] },
 ];
 
