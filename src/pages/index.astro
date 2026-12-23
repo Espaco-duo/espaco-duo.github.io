@@ -6,7 +6,7 @@ import { negocio, profissionais, linkRota } from '../data/negocio.js';
 
 const lados = {
   barbearia: { foto: '/imagens/ilustra/capa-barbearia', texto: 'Corte e degradê com Luiz Ricardo', botao: 'Entrar na barbearia' },
-  salao: { foto: '/imagens/ilustra/capa-salao', texto: 'Cor, luzes e hidratação com Bia Star', botao: 'Entrar no salão' },
+  salao: { foto: '/imagens/ilustra/capa-salao', texto: 'Cor, luzes e hidratação com Bia', botao: 'Entrar no salão' },
 };
 ---
 <Base titulo={`${negocio.nome} | Barbearia e salão em Osasco`} descricao="Barbearia e salão de cabeleireiro no mesmo endereço, com opção de atendimento no mesmo horário." negocios={['barbearia', 'salao']}>
@@ -15,6 +15,7 @@ const lados = {
       <a class={`lado lado-${chave}`} href={p.rota}>
         <img src={`${lados[chave].foto}.webp`} srcset={`${lados[chave].foto}-900.webp 1000w, ${lados[chave].foto}.webp 2200w`} sizes="(max-width: 700px) 120vw, 75vw" alt="" width="2200" height="1467" fetchpriority="high" />
         <span class="lado-texto">
+          <small>{p.tipo}</small>
           <strong>{p.aba}</strong>
           <span>{lados[chave].texto}</span>
           <span class="lado-botao">{lados[chave].botao}</span>

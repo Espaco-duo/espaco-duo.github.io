@@ -5,7 +5,7 @@ import { tabela as salao } from '../../data/guia-salao.js';
 const precos = (tabela) => Object.fromEntries(tabela.flatMap((g) => g.itens).map(([nome, , preco]) => [nome, preco]));
 const tabelas = { barbearia: precos(barbearia), salao: precos(salao) };
 const config = Object.fromEntries(
-  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave), precos: tabelas[chave] }]),
+  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, tipo: p.tipo, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave), precos: tabelas[chave] }]),
 );
 ---
 <button type="button" class="abrir-carrinho" id="abrir-carrinho" hidden aria-haspopup="dialog">
@@ -22,7 +22,7 @@ const config = Object.fromEntries(
 
   {Object.entries(config).map(([quem, c]) => (
     <section class="bloco" data-bloco={quem} hidden aria-labelledby={`t-${quem}`}>
-      <h3 id={`t-${quem}`}>{c.aba}</h3>
+      <h3 id={`t-${quem}`}>{c.tipo} {c.aba}</h3>
       <div class="itens"></div>
       <p class="preco subtotal"></p>
       <form class="pedido">

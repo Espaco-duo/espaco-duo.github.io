@@ -37,7 +37,7 @@ function mensagem(quem) {
   const form = bloco(quem).querySelector('form');
   const campo = (n) => form.elements[n].value.trim();
   const linhas = [
-    `Olá! Quero agendar (${config[quem].aba}):`,
+    `Olá! Quero agendar (${config[quem].tipo} ${config[quem].aba}):`,
     `Nome: ${campo('nome')} ${campo('sobrenome')}`,
     ...lista.map((i) => `• ${i.qtd}x ${i.nome} (${i.preco})`),
     `Total estimado: ${totalTexto(lista)}`,
