@@ -18,7 +18,7 @@ export const faq = {
     { p: 'Atendem crianças?', r: 'Sim.' },
     { p: 'Por que informar alergias e histórico capilar?', r: 'Químicas anteriores e alergias mudam o que pode ser aplicado. Informe antes do atendimento; a profissional pode pedir teste de mecha ou de toque.' },
     local,
-    precos,
+    { p: 'O preço pode mudar?', r: 'Sim. O valor varia conforme o tamanho, o volume e o estado do cabelo. O preço final é combinado antes de começar.' },
     { p: 'Posso fazer mechas em cabelo com progressiva?', r: 'Depende do produto usado e do estado dos fios. É preciso avaliar e fazer teste de mecha antes.' },
     { p: 'Gestantes podem fazer química?', r: 'Consulte seu médico antes e avise a profissional no agendamento.' },
     { p: 'Quais formas de pagamento são aceitas?', r: 'Débito, crédito, Pix ou dinheiro.' },

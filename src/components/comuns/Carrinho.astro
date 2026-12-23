@@ -1,7 +1,11 @@
 ---
 import { profissionais, temWhatsApp, linkInstagram } from '../../data/negocio.js';
+import { tabela as barbearia } from '../../data/guia-barbearia.js';
+import { tabela as salao } from '../../data/guia-salao.js';
+const precos = (tabela) => Object.fromEntries(tabela.flatMap((g) => g.itens).map(([nome, , preco]) => [nome, preco]));
+const tabelas = { barbearia: precos(barbearia), salao: precos(salao) };
 const config = Object.fromEntries(
-  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave) }]),
+  Object.entries(profissionais).map(([chave, p]) => [chave, { aba: p.aba, numero: temWhatsApp(chave) ? p.whatsapp.replace(/\D/g, '') : '', instagram: linkInstagram(chave), precos: tabelas[chave] }]),
 );
 ---
 <button type="button" class="abrir-carrinho" id="abrir-carrinho" hidden aria-haspopup="dialog">

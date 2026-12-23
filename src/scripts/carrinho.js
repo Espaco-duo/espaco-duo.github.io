@@ -9,7 +9,9 @@ const ler = () => {
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE));
     return Array.isArray(salvo)
-      ? salvo.filter((i) => config[i?.quem] && typeof i.nome === 'string' && typeof i.preco === 'string' && i.qtd > 0)
+      // Pedido antigo: vale o preço atual, e serviço que saiu da lista é descartado.
+      ? salvo.filter((i) => config[i?.quem] && Object.hasOwn(config[i.quem].precos, i.nome) && i.qtd > 0)
+        .map((i) => ({ ...i, preco: config[i.quem].precos[i.nome] }))
       : [];
   } catch { return []; }
 };

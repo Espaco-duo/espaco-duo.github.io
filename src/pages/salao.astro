@@ -12,7 +12,7 @@ import ComboFamilia from '../components/comuns/ComboFamilia.astro';
 import Faq from '../components/comuns/Faq.astro';
 import CronogramaCapilar from '../components/salao/CronogramaCapilar.astro';
 import { galeria } from '../data/salao.js';
-import { tabela, estilos, cuidados } from '../data/guia-salao.js';
+import { tabela, avisoPreco, estilos, cuidados } from '../data/guia-salao.js';
 import { faq } from '../data/faq.js';
 import { negocio, profissionais, preenchido } from '../data/negocio.js';
 
@@ -27,7 +27,7 @@ const destaques = [
 const cidade = preenchido(negocio.endereco.cidade) ? ` em ${negocio.endereco.cidade}` : '';
 const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
 ---
-<Base tema="salao" titulo={`Salão de cabeleireiro${cidade} | ${nome}`} descricao={`Hidratação, luzes, coloração, alisamento e penteados no Jardim Munhoz Junior${cidade}.`} negocios={['salao']} secoes={secoes}>
+<Base tema="salao" titulo={`Salão de cabeleireiro${cidade} | ${nome}`} descricao={`Hidratação, luzes, coloração, progressiva, botox e terapia capilar no Jardim Munhoz Junior${cidade}.`} negocios={['salao']} secoes={secoes}>
   <section class="abertura abertura-salao">
     <img class="objeto prancha" src="/imagens/salao/prancha.webp" alt="" width="216" height="700" />
     <img class="objeto escova" src="/imagens/salao/escova.webp" alt="" width="259" height="620" />
@@ -45,7 +45,7 @@ const nome = preenchido(p.nomeAmbiente) ? p.nomeAmbiente : negocio.nome;
   <Destaques quem="salao" itens={destaques} tabela={tabela} />
   <Tons />
   <Trabalhos quem="salao" titulo="Resultados da Bia" itens={galeria} chamada="Quero assim" />
-  <TabelaServicos quem="salao" grupos={tabela} />
+  <TabelaServicos quem="salao" grupos={tabela} aviso={avisoPreco} />
   <Passos quem="salao" foto="/imagens/ilustra/passos-salao.webp" alt="Cabelo ondulado com presilha, visto de costas" />
   <Guia id="estilos" titulo={estilos.titulo} itens={estilos.itens} />
   <section class="cachos" aria-labelledby="t-produtos">

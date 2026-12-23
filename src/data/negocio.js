@@ -37,7 +37,7 @@ export const profissionais = {
     nome: 'Bia',
     schema: 'Tu,We,Fr,Sa 09:00-18:00',
     semana: { 2: [9, 18], 3: [9, 18], 4: [17, 18], 5: [9, 18], 6: [9, 18] },
-    whatsapp: '[whatsapp da mãe]',
+    whatsapp: '5511953704443',
     instagram: 'salaodebelezabiastar_',
     mensagem: 'Olá! Quero agendar um horário no salão.\nServiço: \nDia e horário desejados: \nAlergias: \nHistórico capilar (coloração, alisamento, outras químicas): ',
     mensagemCombo: 'Olá! Quero o Combo Família (salão e barbearia no mesmo horário).\nDia e horário desejados: \nQuem vai à barbearia: \nAlergias: \nHistórico capilar: ',
