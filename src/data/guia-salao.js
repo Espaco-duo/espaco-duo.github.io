@@ -13,11 +13,11 @@ export const tabela = [
   { categoria: 'Tratamentos', itens: [
     ['Hidratação', 'Devolve água e maciez.', 'a partir de R$ 120', 'hidratacao-longo'],
     ['Terapia capilar', 'Valor por sessão. Pacote a combinar.', 'a partir de R$ 300', 'terapia-capilar'],
-    ['Nutrição e reconstrução', 'Conforme a necessidade dos fios.', 'sob consulta', 'nutricao'],
+    ['Nutrição e reconstrução', 'Conforme a necessidade dos fios.', 'a partir de R$ 150', 'nutricao'],
   ] },
   { categoria: 'Finalização', itens: [
-    ['Escova e prancha', 'Lisa ou modelada.', 'sob consulta', 'escova'],
-    ['Penteado', 'Festas e formaturas.', 'sob consulta', 'penteado'],
+    ['Escova e prancha', 'Lisa ou modelada.', 'a partir de R$ 65', 'escova'],
+    ['Penteado', 'Festas e formaturas.', 'R$ 120', 'penteado'],
   ] },
 ];
 
