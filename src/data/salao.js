@@ -4,8 +4,8 @@ const img = (nome) => `/imagens/salao/${nome}.jpg`;
 // Tons da abertura: a cor pinta os fios desenhados e o botão.
 export const tons = [
   { nome: 'Ruivo', cor: '#9c3328', foto: img('ruivo'), alt: 'Cabelo ruivo liso e brilhante', servico: 'Coloração', preco: 'a partir de R$ 120' },
-  { nome: 'Loiro', cor: '#d9a860', foto: img('loiro-longo'), alt: 'Cabelo loiro longo em camadas', servico: 'Luzes', preco: 'R$ 480' },
-  { nome: 'Loiro com mechas', cor: '#a98a55', foto: img('loiro-liso'), alt: 'Cabelo loiro liso com mechas', servico: 'Luzes', preco: 'R$ 480' },
+  { nome: 'Loiro', cor: '#d9a860', foto: img('loiro-longo'), alt: 'Cabelo loiro longo em camadas', servico: 'Luzes', preco: 'a partir de R$ 480' },
+  { nome: 'Loiro com mechas', cor: '#a98a55', foto: img('loiro-liso'), alt: 'Cabelo loiro liso com mechas', servico: 'Luzes', preco: 'a partir de R$ 480' },
   { nome: 'Castanho', cor: '#6b3a26', foto: img('castanho'), alt: 'Cabelo castanho liso com brilho', servico: 'Progressiva', preco: 'a partir de R$ 320' },
   { nome: 'Escuro', cor: '#33211f', foto: img('liso-escuro'), alt: 'Cabelo escuro, longo e liso', servico: 'Progressiva', preco: 'a partir de R$ 320' },
 ];

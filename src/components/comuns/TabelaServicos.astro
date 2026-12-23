@@ -1,5 +1,6 @@
 ---
 // Serviços com foto ilustrativa e preço.
+import Preco from './Preco.astro';
 import { negocio } from '../../data/negocio.js';
 const { quem, grupos, aviso } = Astro.props;
 ---
@@ -17,7 +18,7 @@ const { quem, grupos, aviso } = Astro.props;
           </div>
           <h3>{nome}</h3>
           <small>{desc}</small>
-          <p class="preco">{preco}</p>
+          <p class="preco"><Preco valor={preco} /></p>
         </li>
       ))}
     </ul>
